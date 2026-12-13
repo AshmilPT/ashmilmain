@@ -49,17 +49,36 @@
       host.appendChild(el);
     });
   }
+  function renderSocialLinks(socials) {
+    const host = $('#social-links');
+    if (!host) return;
+    const icons = {
+      instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.1A2.9 2.9 0 0 0 4.1 7v10A2.9 2.9 0 0 0 7 19.9h10a2.9 2.9 0 0 0 2.9-2.9V7A2.9 2.9 0 0 0 17 4.1H7zm5 2.3a5.6 5.6 0 1 1 0 11.2 5.6 5.6 0 0 1 0-11.2zm0 2.1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.9-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>',
+      github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.63 2.65 3.99 1.9.1-.73.39-1.23.7-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.61 0c2.13-1.45 3.07-1.16 3.07-1.16.61 1.55.23 2.7.12 2.98.72.79 1.15 1.8 1.15 3.03 0 4.32-2.63 5.27-5.15 5.55.4.35.75 1.03.75 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg>',
+      pinterest: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.02.8a11.2 11.2 0 0 0-4.08 21.63c-.06-.9-.01-1.98.22-2.92l1.55-6.58s-.39-.78-.39-1.93c0-1.82 1.05-3.18 2.36-3.18 1.11 0 1.65.83 1.65 1.84 0 1.12-.71 2.8-1.08 4.36-.31 1.3.65 2.36 1.94 2.36 2.32 0 4.11-2.45 4.11-5.98 0-3.12-2.25-5.3-5.45-5.3-3.71 0-5.89 2.78-5.89 5.66 0 1.12.43 2.32.97 2.97.11.13.12.24.09.37l-.36 1.47c-.06.24-.19.29-.43.18-1.6-.74-2.6-3.07-2.6-4.94 0-4.02 2.92-7.72 8.43-7.72 4.42 0 7.86 3.15 7.86 7.37 0 4.4-2.77 7.93-6.62 7.93-1.29 0-2.51-.67-2.93-1.47l-.79 3.03c-.29 1.1-1.07 2.5-1.59 3.35A11.2 11.2 0 1 0 12.02.8z"/></svg>',
+      email: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm9 7.1L3.6 7.2v9.9h16.8V7.2L12 12.1zm0-2.4 7.4-2.6H4.6L12 9.7z"/></svg>'
+    };
+    const labels = [['instagram','Instagram'],['github','GitHub'],['pinterest','Pinterest'],['email','Email']];
+    host.innerHTML = labels.map(([key,label]) => {
+      let href = String(socials[key] || '').trim();
+      if (!href) return '';
+      if (key === 'email' && !href.startsWith('mailto:')) href = 'mailto:' + href;
+      if (key !== 'email' && !/^https?:\/\//i.test(href)) return '';
+      const external = key === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
+      return '<a class="social-link" data-social="' + key + '" href="' + safe(href) + '" aria-label="' + label + '"' + external + '>' + icons[key] + '<span>' + label.toUpperCase() + '</span></a>';
+    }).join('');
+  }
   async function loadContent() {
     if (!db) return;
     const [settings, projects, skills, achievements] = await Promise.all([
-      db.from('site_settings').select('key,value').eq('is_public', true).in('key',['hero','about','contact']),
+      db.from('site_settings').select('key,value').eq('is_public', true).in('key',['hero','about','contact','socials']),
       db.from('projects').select('id,slug,title,category,short_description,technologies,project_url,sort_order').eq('status','published').order('sort_order'),
       db.from('skills').select('id,name,category,description,sort_order').eq('is_visible',true).order('sort_order'),
       db.from('achievements').select('id,title,issuer,description,awarded_on,sort_order').eq('status','published').order('sort_order')
     ]);
     if (settings.error) console.warn('Settings load:', settings.error.message);
     const map=settingMap(settings.data);
-    const hero=map.hero||{}, about=map.about||{}, contact=map.contact||{};
+    const hero=map.hero||{}, about=map.about||{}, contact=map.contact||{}, socials=map.socials||{};
     if(hero.eyebrow) $('#hero-eyebrow').textContent=hero.eyebrow;
     if(hero.headline) $('#hero-headline').textContent=hero.headline;
     if(hero.intro) $('#hero-intro').textContent=hero.intro;
@@ -67,6 +86,7 @@
     if(about.body) $('#about-body').textContent=about.body;
     if(contact.headline) $('#contact-headline').textContent=contact.headline;
     if(contact.intro) $('#contact-intro').textContent=contact.intro;
+    renderSocialLinks(socials);
     renderProjects(projects.data||[]); renderSkills(skills.data||[]); renderAchievements(achievements.data||[]);
   }
   async function submitContact(event) {
