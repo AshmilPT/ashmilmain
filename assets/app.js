@@ -101,6 +101,84 @@
     if(error){status.textContent='Message could not be sent. Please try again later.';console.error(error);return;}
     form.reset(); status.textContent='Message sent. Thank you for reaching out.';
   }
+
+  const publicAiHistory = [];
+  function initPublicAI() {
+    const form = $('#public-ai-form');
+    const input = $('#public-ai-input');
+    const host = $('#public-ai-messages');
+    const status = $('#public-ai-status');
+    const send = $('#public-ai-send');
+    if (!form || !input || !host || !status || !send) return;
+
+    const addMessage = (role, content) => {
+      const bubble = document.createElement('div');
+      bubble.className = 'ai-message ' + (role === 'assistant' ? 'ai-message-assistant' : 'ai-message-user');
+      const label = document.createElement('span');
+      label.className = 'ai-message-label';
+      label.textContent = role === 'assistant' ? 'ASHMIL AI' : 'YOU';
+      const text = document.createElement('p');
+      text.textContent = content;
+      bubble.append(label, text);
+      host.appendChild(bubble);
+      host.scrollTop = host.scrollHeight;
+      return bubble;
+    };
+
+    async function sendMessage(message) {
+      const clean = String(message || '').trim();
+      if (!clean || clean.length > 1500 || send.disabled) return;
+      input.value = '';
+      addMessage('user', clean);
+      publicAiHistory.push({ role: 'user', content: clean });
+      const pending = addMessage('assistant', 'Thinking…');
+      pending.classList.add('ai-message-pending');
+      send.disabled = true;
+      input.disabled = true;
+      status.textContent = 'Connecting to the portfolio AI…';
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ messages: publicAiHistory.slice(-8) }),
+          cache: 'no-store'
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || 'The assistant is temporarily unavailable.');
+        const reply = String(payload.reply || '').trim();
+        if (!reply) throw new Error('The assistant returned an empty response. Please try again.');
+        publicAiHistory.push({ role: 'assistant', content: reply });
+        pending.querySelector('p').textContent = reply;
+        pending.classList.remove('ai-message-pending');
+        status.textContent = 'Answered by ' + (payload.model || 'the portfolio AI');
+      } catch (error) {
+        const message = error && error.message ? error.message : 'The AI assistant is temporarily unavailable.';
+        pending.querySelector('p').textContent = message;
+        pending.classList.add('ai-message-error');
+        status.textContent = 'AI connection status: ' + message;
+      } finally {
+        send.disabled = false;
+        input.disabled = false;
+        input.focus();
+        host.scrollTop = host.scrollHeight;
+      }
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      sendMessage(input.value);
+    });
+    $('#public-ai-suggestions')?.querySelectorAll('[data-ai-prompt]').forEach((button) => {
+      button.addEventListener('click', () => sendMessage(button.dataset.aiPrompt));
+    });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     $('#year').textContent=new Date().getFullYear();
     const menu=$('#menu-toggle'), nav=$('.desktop-nav');
@@ -108,6 +186,7 @@
     nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
     $('#contact-form')?.addEventListener('submit',submitContact);
     revealOnScroll();
+    initPublicAI();
     try {
       if(cfg.supabaseUrl && cfg.supabasePublishableKey && window.supabase?.createClient){
         db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey,{auth:{persistSession:false,autoRefreshToken:false}});
