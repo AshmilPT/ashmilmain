@@ -1414,16 +1414,24 @@ wiggle(freq, amp);`
         });
       }
 
-      function downloadCodeItem(item) {
+      async function downloadCodeItem(item) {
         if (!item) return;
         if (item.download_url) {
-          const link = document.createElement('a');
-          link.href = item.download_url;
-          link.download = item.download_name || (item.id + '.ino');
-          link.rel = 'noopener';
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
+          try {
+            const response = await fetch(item.download_url);
+            if (!response.ok) throw new Error('Download request failed');
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = item.download_name || (item.id + '.ino');
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+          } catch (error) {
+            window.open(item.download_url, '_blank', 'noopener');
+          }
           return;
         }
         const blob = new Blob([item.code || ''], { type: 'text/plain;charset=utf-8' });
@@ -1435,7 +1443,7 @@ wiggle(freq, amp);`
         document.body.appendChild(link);
         link.click();
         link.remove();
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
       }
 
       function renderCode() {
