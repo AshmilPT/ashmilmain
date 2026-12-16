@@ -971,10 +971,6 @@ html, body { overflow-x: clip; }
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
               <span>Add Photo / Video</span>
             </button>
-            <button id="open-add-code-btn" type="button" class="pressable btn-shine magnetic-btn inline-flex items-center gap-2 px-5 py-3 rounded-full bg-obsidian-plum border border-outline-plum text-soft-white font-label text-label-sm hover:border-electric-lavender transition-colors">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
-              <span>Add Code</span>
-            </button>
           </div>
         </div>
 
@@ -1149,28 +1145,6 @@ html, body { overflow-x: clip; }
     </form>
   </div>
 
-  <!-- ADD CODE MODAL -->
-  <div id="add-code-modal" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-[92] bg-deep-obsidian/85 backdrop-blur-md flex items-center justify-center p-4">
-    <form id="add-code-form" class="modal-pop w-full max-w-lg rounded-xl bg-obsidian-plum border border-imperial-violet/60 p-6 sm:p-8 flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display text-headline-md text-soft-white">Add Code Snippet</h3>
-        <button id="close-add-code" type="button" class="pressable w-9 h-9 rounded-full bg-deep-obsidian border border-outline-plum text-soft-white flex items-center justify-center">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-      <input id="new-code-title" type="text" required placeholder="Snippet / Project Title" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
-      <div class="grid grid-cols-2 gap-3">
-        <select id="new-code-cat" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
-          <option value="web">Web Development</option>
-          <option value="video">Video Editing</option>
-          <option value="robotics">Robotics &amp; IoT</option>
-        </select>
-        <input id="new-code-lang" type="text" required placeholder="Language (e.g. JS, C++)" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
-      </div>
-      <textarea id="new-code-body" rows="7" required placeholder="Paste your code here..." class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-electric-lavender font-mono text-mono-sm"></textarea>
-      <button type="submit" class="pressable btn-shine mt-2 px-6 py-3 rounded-full bg-imperial-violet text-soft-white font-label text-label-lg hover:bg-imperial-violet-hover">Save to Code Section</button>
-    </form>
-  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
   <script>
@@ -1257,7 +1231,7 @@ html, body { overflow-x: clip; }
         }
       ];
 
-      const CODE_SNIPPETS = [
+      let CODE_SNIPPETS = [
         {
           id: 'code-dj-rgb',
           projectId: 'dj-rgb-studio',
@@ -1327,6 +1301,20 @@ amp = 12;
 wiggle(freq, amp);`
         }
       ];
+
+
+      // Code snippets are managed only from the authenticated admin dashboard.
+      (async function loadPublishedCodeSnippets(){
+        try {
+          const client = window.supabase.createClient(PORTFOLIO_CONFIG.supabaseUrl, PORTFOLIO_CONFIG.supabaseKey);
+          const { data, error } = await client.from('site_settings').select('value').eq('key','code_snippets').eq('is_public',true).maybeSingle();
+          if (!error && Array.isArray(data?.value?.items)) {
+            CODE_SNIPPETS = data.value.items.filter(x => x && x.id && x.title && x.lang && typeof x.code === 'string');
+            if (typeof renderCode === 'function') renderCode();
+            if (typeof syncDashboardUI === 'function') syncDashboardUI();
+          }
+        } catch (error) { console.warn('Published code snippets could not be loaded.', error); }
+      })();
 
       // Wire editable contact links
       ['contact-instagram', 'footer-ig'].forEach((id) => {
@@ -1617,30 +1605,6 @@ wiggle(freq, amp);`
         addMediaModal.setAttribute('hidden', '');
         e.target.reset();
         activeSection = 'gallery';
-        activeFilter = cat;
-        syncDashboardUI();
-      });
-
-      // Add Code Modal
-      const addCodeModal = document.getElementById('add-code-modal');
-      document.getElementById('open-add-code-btn').addEventListener('click', () => addCodeModal.removeAttribute('hidden'));
-      document.getElementById('close-add-code').addEventListener('click', () => addCodeModal.setAttribute('hidden', ''));
-      document.getElementById('add-code-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = document.getElementById('new-code-title').value.trim();
-        const cat = document.getElementById('new-code-cat').value;
-        const lang = document.getElementById('new-code-lang').value.trim();
-        const code = document.getElementById('new-code-body').value;
-        CODE_SNIPPETS.unshift({
-          id: 'code-' + Date.now(),
-          category: cat,
-          title,
-          lang,
-          code
-        });
-        addCodeModal.setAttribute('hidden', '');
-        e.target.reset();
-        activeSection = 'code';
         activeFilter = cat;
         syncDashboardUI();
       });
