@@ -1410,7 +1410,9 @@ wiggle(freq, amp);`
         `).join('');
 
         galleryPanel.querySelectorAll('.project-card').forEach((card) => {
-          card.addEventListener('click', () => openProjectDetail(card.getAttribute('data-project-id')));
+          const openProject = () => window.open(window.location.pathname + '?project=' + encodeURIComponent(card.getAttribute('data-project-id')), '_blank', 'noopener');
+          card.addEventListener('click', openProject);
+          card.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProject(); } });
         });
       }
 
@@ -1561,7 +1563,7 @@ wiggle(freq, amp);`
         pdmTags.innerHTML = proj.tags.map((t) => `<span class="px-3 py-1 rounded-full bg-deep-obsidian border border-outline-plum font-mono text-mono-sm text-electric-lavender">${t}</span>`).join('');
         const projectCode = CODE_SNIPPETS.filter(item => item.category === 'robotics' && item.projectId === proj.id);
         const codeDownloads = document.getElementById('pdm-code-downloads');
-        document.getElementById('pdm-view-code-btn').hidden = projectCode.length === 0;
+        document.getElementById('pdm-view-code-btn').hidden = true;
         codeDownloads.innerHTML = projectCode.length ? projectCode.map(item => `
           <button type="button" data-project-download="${item.id}" class="pressable inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-imperial-violet/20 border border-imperial-violet text-soft-white hover:bg-imperial-violet/35 font-label text-label-sm">
             <span class="material-symbols-outlined text-base">download</span><span>Download ${item.title}</span>
@@ -1582,8 +1584,12 @@ wiggle(freq, amp);`
         pdmPhotoWrap.removeAttribute('hidden');
         pdmVideoWrap.setAttribute('hidden', '');
         pdModal.removeAttribute('hidden');
+        pdModal.style.position = 'fixed'; pdModal.style.inset = '0'; pdModal.style.zIndex = '9999';
+        document.title = proj.title + ' | Ashmil PT';
       }
 
+      const requestedProject = new URLSearchParams(window.location.search).get('project');
+      if (requestedProject) { homeView.setAttribute('hidden', ''); dashView.setAttribute('hidden', ''); openProjectDetail(requestedProject); }
       pdmShowPhoto.addEventListener('click', () => {
         pdmPhotoWrap.removeAttribute('hidden');
         pdmVideoWrap.setAttribute('hidden', '');
@@ -1598,12 +1604,7 @@ wiggle(freq, amp);`
       });
       document.getElementById('pdm-close').addEventListener('click', () => pdModal.setAttribute('hidden', ''));
       pdModal.addEventListener('click', (e) => { if (e.target === pdModal) pdModal.setAttribute('hidden', ''); });
-      document.getElementById('pdm-view-code-btn').addEventListener('click', () => {
-        pdModal.setAttribute('hidden', '');
-        if (currentModalProject) activeFilter = currentModalProject.category;
-        activeSection = 'code';
-        syncDashboardUI();
-      });
+      document.getElementById('pdm-view-code-btn').hidden = true;
 
       /* =========================================================================
          SCROLL EFFECTS, REVEAL, PARTICLES, CURSOR & HERO 3D GYROSCOPE
