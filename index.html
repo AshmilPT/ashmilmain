@@ -962,15 +962,11 @@ html, body { overflow-x: clip; }
               WORKS &amp; CODE <span class="shimmer-accent">DASHBOARD</span>
             </h1>
             <p class="font-body text-body-md text-muted-silver">
-              Browse every project&#39;s photos, videos, and source code—or add your own.
+              Browse every project&#39;s photos, videos, and source code.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button id="open-add-media-btn" type="button" class="pressable btn-shine magnetic-btn inline-flex items-center gap-2 px-5 py-3 rounded-full bg-imperial-violet text-soft-white font-label text-label-sm hover:bg-imperial-violet-hover transition-colors shadow-lg shadow-imperial-violet/30">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
-              <span>Add Photo / Video</span>
-            </button>
           </div>
         </div>
 
@@ -1117,33 +1113,6 @@ html, body { overflow-x: clip; }
     </div>
   </div>
 
-  <!-- ADD PHOTO / VIDEO MODAL -->
-  <div id="add-media-modal" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-[92] bg-deep-obsidian/85 backdrop-blur-md flex items-center justify-center p-4">
-    <form id="add-media-form" class="modal-pop w-full max-w-lg rounded-xl bg-obsidian-plum border border-imperial-violet/60 p-6 sm:p-8 flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display text-headline-md text-soft-white">Add Photo / Video Project</h3>
-        <button id="close-add-media" type="button" class="pressable w-9 h-9 rounded-full bg-deep-obsidian border border-outline-plum text-soft-white flex items-center justify-center">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-      <input id="new-proj-title" type="text" required placeholder="Project Title" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
-      <select id="new-proj-cat" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
-        <option value="web">Web Development</option>
-        <option value="video">Video Editing</option>
-        <option value="robotics">Robotics &amp; IoT</option>
-      </select>
-      <textarea id="new-proj-desc" rows="3" required placeholder="Project description..." class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md"></textarea>
-      <div class="flex flex-col gap-1.5">
-        <label for="new-proj-photo" class="font-mono text-mono-sm text-electric-lavender">Upload Photo (optional)</label>
-        <input id="new-proj-photo" type="file" accept="image/*" class="text-muted-silver font-body text-body-md">
-      </div>
-      <div class="flex flex-col gap-1.5">
-        <label for="new-proj-video" class="font-mono text-mono-sm text-electric-lavender">Upload Video (optional)</label>
-        <input id="new-proj-video" type="file" accept="video/*" class="text-muted-silver font-body text-body-md">
-      </div>
-      <button type="submit" class="pressable btn-shine mt-2 px-6 py-3 rounded-full bg-imperial-violet text-soft-white font-label text-label-lg hover:bg-imperial-violet-hover">Save to Gallery</button>
-    </form>
-  </div>
 
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
@@ -1575,37 +1544,6 @@ wiggle(freq, amp);`
         pdModal.setAttribute('hidden', '');
         if (currentModalProject) activeFilter = currentModalProject.category;
         activeSection = 'code';
-        syncDashboardUI();
-      });
-
-      // Add Photo / Video Modal
-      const addMediaModal = document.getElementById('add-media-modal');
-      document.getElementById('open-add-media-btn').addEventListener('click', () => addMediaModal.removeAttribute('hidden'));
-      document.getElementById('close-add-media').addEventListener('click', () => addMediaModal.setAttribute('hidden', ''));
-      document.getElementById('add-media-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = document.getElementById('new-proj-title').value.trim();
-        const cat = document.getElementById('new-proj-cat').value;
-        const desc = document.getElementById('new-proj-desc').value.trim();
-        const photoFile = document.getElementById('new-proj-photo').files[0];
-        const videoFile = document.getElementById('new-proj-video').files[0];
-        const photoUrl = photoFile ? URL.createObjectURL(photoFile) : PROJECTS[0].photos[0];
-        const videoUrl = videoFile ? URL.createObjectURL(videoFile) : '';
-        PROJECTS.unshift({
-          id: 'proj-' + Date.now(),
-          category: cat,
-          badge: cat.toUpperCase() + ' • Custom Upload',
-          title,
-          desc,
-          photos: [photoUrl],
-          videoUrl,
-          videoNote: videoUrl ? '' : 'No video file attached.',
-          tags: ['Custom']
-        });
-        addMediaModal.setAttribute('hidden', '');
-        e.target.reset();
-        activeSection = 'gallery';
-        activeFilter = cat;
         syncDashboardUI();
       });
 
