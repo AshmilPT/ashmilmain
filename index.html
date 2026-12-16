@@ -631,6 +631,7 @@ html, body { overflow-x: clip; }
       <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
         <a href="#home" data-route="home" class="route-link mobile-nav-link pressable px-4 py-2.5 rounded-full bg-imperial-violet text-soft-white font-label text-label-lg">Home</a>
         <a href="#works" data-route="works" data-category="all" class="route-link mobile-nav-link pressable px-4 py-2.5 rounded-full text-muted-silver hover:text-soft-white font-label text-label-lg">My Works</a>
+        <a href="#about" data-route="about" class="route-link mobile-nav-link pressable px-4 py-2.5 rounded-full text-muted-silver hover:text-soft-white font-label text-label-lg">About</a>
         <a href="#contact" data-route="contact" class="route-link mobile-nav-link pressable px-4 py-2.5 rounded-full text-muted-silver hover:text-soft-white font-label text-label-lg">Contact</a>
       </nav>
     </div>
@@ -651,13 +652,13 @@ html, body { overflow-x: clip; }
         <div class="relative z-10 max-w-7xl w-full mx-auto pt-4 hero-anim-1">
           <div class="float-badge pressable inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-obsidian-plum/90 border border-outline-plum hover:border-imperial-violet transition-colors">
             <span class="radar-dot w-2 h-2 rounded-full bg-imperial-violet"></span>
-            <span class="font-mono text-mono-sm text-electric-lavender uppercase tracking-widest">INDEPENDENT CREATOR • DEVELOPER • TECHNOLOGY ENTHUSIAST</span>
+            <span id="cms-hero-eyebrow" class="font-mono text-mono-sm text-electric-lavender uppercase tracking-widest">INDEPENDENT CREATOR • DEVELOPER • TECHNOLOGY ENTHUSIAST</span>
           </div>
         </div>
 
         <div id="hero-parallax" class="relative z-10 max-w-7xl w-full mx-auto my-auto py-12 will-change-transform">
           <div class="max-w-4xl flex flex-col gap-6">
-            <h1 class="font-display text-display-xl-mobile md:text-display-xl text-soft-white text-balance">
+            <h1 id="cms-hero-headline" class="font-display text-display-xl-mobile md:text-display-xl text-soft-white text-balance">
               <span class="hero-word" style="--wi:0">I</span>
               <span class="hero-word" style="--wi:1">DON&#39;T</span>
               <span class="hero-word" style="--wi:2">JUST</span>
@@ -668,7 +669,7 @@ html, body { overflow-x: clip; }
               <span class="hero-word shimmer-accent" style="--wi:7">NEXT.</span>
             </h1>
 
-            <p class="hero-anim-3 font-body text-body-lg text-muted-silver max-w-2xl text-pretty">
+            <p id="cms-hero-intro" class="hero-anim-3 font-body text-body-lg text-muted-silver max-w-2xl text-pretty">
               Building digital experiences, bringing ideas to life through robotics, and creating stories through visuals.
             </p>
 
@@ -692,6 +693,14 @@ html, body { overflow-x: clip; }
             <span class="font-mono text-mono-sm text-muted-silver group-hover:text-electric-lavender uppercase tracking-widest transition-colors">Scroll to Explore</span>
           </a>
           <span class="hidden sm:inline font-mono text-mono-sm text-muted-silver mono-glow">Web · Video · Robotics</span>
+        </div>
+      </section>
+
+      <!-- CMS-MANAGED ABOUT SECTION -->
+      <section id="about" class="section-glow-border relative py-20 md:py-28 px-6 sm:px-8 bg-obsidian-plum border-t border-outline-plum overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+          <div class="lg:col-span-5 reveal"><span class="font-mono text-mono-sm text-electric-lavender uppercase tracking-widest mono-glow">A LITTLE ABOUT ME</span><h2 id="cms-about-title" class="font-display text-display-lg-mobile md:text-display-lg text-soft-white mt-4">Curiosity into creation.</h2></div>
+          <div class="lg:col-span-7 reveal"><p id="cms-about-body" class="font-body text-body-lg text-muted-silver leading-relaxed">I’m Ashmil PT, a student builder exploring robotics, IoT, web development and visual storytelling. I learn by building, testing and improving real ideas.</p></div>
         </div>
       </section>
 
@@ -788,7 +797,7 @@ html, body { overflow-x: clip; }
               <span class="font-mono text-mono-sm text-muted-silver hidden sm:inline">Hover to pause</span>
             </div>
             <div class="marquee-wrap overflow-hidden py-2">
-              <div class="marquee-track gap-3">
+              <div id="cms-skills-list" class="marquee-track gap-3">
                 <span class="marquee-pill pressable px-4 py-2 rounded-full bg-deep-obsidian border border-outline-plum font-mono text-mono-sm text-soft-white">HTML5 &amp; CSS3</span>
                 <span class="marquee-pill pressable px-4 py-2 rounded-full bg-deep-obsidian border border-outline-plum font-mono text-mono-sm text-electric-lavender">Tailwind CSS</span>
                 <span class="marquee-pill pressable px-4 py-2 rounded-full bg-deep-obsidian border border-outline-plum font-mono text-mono-sm text-soft-white">JavaScript (ES6+)</span>
@@ -811,7 +820,7 @@ html, body { overflow-x: clip; }
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div id="cms-achievements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="reveal interactive-card pressable p-6 rounded-xl bg-deep-obsidian border border-outline-plum flex flex-col gap-2" style="--reveal-delay: 60ms;">
               <span class="font-mono text-mono-sm text-success uppercase tracking-wider">1st Place • Robotics</span>
               <h3 class="font-display text-title-lg text-soft-white">Smart Accident Detection</h3>
@@ -837,11 +846,11 @@ html, body { overflow-x: clip; }
 
         <div class="max-w-7xl mx-auto flex flex-col gap-16 relative z-10">
           <div class="flex flex-col gap-3 max-w-2xl reveal">
-            <span class="font-mono text-mono-sm text-electric-lavender uppercase tracking-widest mono-glow">Contact</span>
+            <span id="cms-contact-headline" class="font-mono text-mono-sm text-electric-lavender uppercase tracking-widest mono-glow">Contact</span>
             <h2 class="font-display text-display-lg-mobile md:text-display-lg text-soft-white">LET&#39;S CONNECT.</h2>
             <div class="heading-line"></div>
             <p class="font-body text-body-lg text-muted-silver text-pretty pt-1">
-              Have an idea, a question or something interesting to discuss? Get in touch.
+              <span id="cms-contact-intro">Have an idea, a question or something interesting to discuss? Get in touch.</span>
             </p>
           </div>
 
@@ -989,12 +998,3 @@ html, body { overflow-x: clip; }
                   <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
                   <span>Code</span>
                 </span>
-                <span id="code-count-badge" class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-obsidian-plum">4</span>
-              </button>
-            </div>
-
-            <!-- Category Filter (applies to Gallery & Code) -->
-            <div class="p-4 rounded-xl bg-obsidian-plum border border-outline-plum flex flex-col gap-2.5">
-              <span class="font-mono text-mono-sm text-muted-silver uppercase tracking-widest">Filter by Discipline</span>
-              <button type="button" data-filter="all" class="filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-imperial-violet/20 border border-imperial-violet text-soft-white font-label text-label-sm">All Projects</button>
-              <button type="button" data-filter="web" class="filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-deep-obsidian border border-outline-plum text-muted-silver hover:text-soft-white font-label text-label-sm">Web Development</button>
