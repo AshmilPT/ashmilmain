@@ -1100,6 +1100,9 @@ html, body { overflow-x: clip; }
         </div>
       </div>
 
+      <!-- Project-specific downloadable source files -->
+      <div id="pdm-code-downloads" class="flex flex-wrap items-center gap-2"></div>
+
       <!-- Description & Tech Stack -->
       <p id="pdm-desc" class="font-body text-body-md text-soft-white/90 text-pretty"></p>
       <div id="pdm-tags" class="flex flex-wrap gap-2"></div>
@@ -1411,6 +1414,30 @@ wiggle(freq, amp);`
         });
       }
 
+      function downloadCodeItem(item) {
+        if (!item) return;
+        if (item.download_url) {
+          const link = document.createElement('a');
+          link.href = item.download_url;
+          link.download = item.download_name || (item.id + '.ino');
+          link.rel = 'noopener';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          return;
+        }
+        const blob = new Blob([item.code || ''], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const ext = /python/i.test(item.lang || '') ? 'py' : /javascript|html|css/i.test(item.lang || '') ? 'txt' : 'ino';
+        link.href = url;
+        link.download = (item.id || 'robotics-code') + '.' + ext;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
       function renderCode() {
         const list = CODE_SNIPPETS.filter((c) => c.category === 'robotics');
         codeCountBadge.textContent = String(list.length);
@@ -1421,15 +1448,25 @@ wiggle(freq, amp);`
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-imperial-violet/20 border border-imperial-violet text-electric-lavender">${c.lang}</span>
                 <h3 class="font-display text-title-md text-soft-white">${c.title}</h3>
               </div>
-              <button type="button" data-copy-id="${c.id}" class="copy-code-btn pressable px-3.5 py-1.5 rounded-full bg-obsidian-plum border border-outline-plum hover:border-imperial-violet font-mono text-[11px] text-soft-white inline-flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-[15px]">content_copy</span>
-                <span>Copy</span>
-              </button>
+              <div class="flex items-center gap-2">
+                <button type="button" data-download-id="${c.id}" class="download-code-btn pressable px-3.5 py-1.5 rounded-full bg-imperial-violet/20 border border-imperial-violet hover:bg-imperial-violet/35 font-mono text-[11px] text-soft-white inline-flex items-center gap-1.5" aria-label="Download ${c.title}">
+                  <span class="material-symbols-outlined text-[15px]">download</span><span>Download</span>
+                </button>
+                <button type="button" data-copy-id="${c.id}" class="copy-code-btn pressable px-3.5 py-1.5 rounded-full bg-obsidian-plum border border-outline-plum hover:border-imperial-violet font-mono text-[11px] text-soft-white inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[15px]">content_copy</span><span>Copy</span>
+                </button>
+              </div>
             </div>
             <pre class="p-6 overflow-x-auto font-mono text-mono-sm text-electric-lavender/95 leading-relaxed"><code>${c.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>
           </div>
         `).join('');
 
+        codePanel.querySelectorAll('.download-code-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = CODE_SNIPPETS.find((x) => x.id === btn.getAttribute('data-download-id'));
+            downloadCodeItem(item);
+          });
+        });
         codePanel.querySelectorAll('.copy-code-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const item = CODE_SNIPPETS.find((x) => x.id === btn.getAttribute('data-copy-id'));
@@ -1514,6 +1551,15 @@ wiggle(freq, amp);`
           t.addEventListener('click', () => { pdmMainImg.src = t.getAttribute('data-img'); });
         });
         pdmTags.innerHTML = proj.tags.map((t) => `<span class="px-3 py-1 rounded-full bg-deep-obsidian border border-outline-plum font-mono text-mono-sm text-electric-lavender">${t}</span>`).join('');
+        const projectCode = CODE_SNIPPETS.filter(item => item.category === 'robotics' && item.projectId === proj.id);
+        const codeDownloads = document.getElementById('pdm-code-downloads');
+        codeDownloads.innerHTML = projectCode.length ? projectCode.map(item => `
+          <button type="button" data-project-download="${item.id}" class="pressable inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-imperial-violet/20 border border-imperial-violet text-soft-white hover:bg-imperial-violet/35 font-label text-label-sm">
+            <span class="material-symbols-outlined text-base">download</span><span>Download ${item.title}</span>
+          </button>`).join('') : '<p class="text-sm text-muted-silver">No downloadable code file has been added for this project yet.</p>';
+        codeDownloads.querySelectorAll('[data-project-download]').forEach(button => {
+          button.addEventListener('click', () => downloadCodeItem(projectCode.find(item => item.id === button.dataset.projectDownload)));
+        });
 
         if (proj.videoUrl) {
           pdmVideoPlayer.src = proj.videoUrl;
