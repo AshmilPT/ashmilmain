@@ -998,3 +998,970 @@ html, body { overflow-x: clip; }
                   <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
                   <span>Code</span>
                 </span>
+                <span id="code-count-badge" class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-obsidian-plum">4</span>
+              </button>
+            </div>
+
+            <!-- Category Filter (applies to Gallery & Code) -->
+            <div class="p-4 rounded-xl bg-obsidian-plum border border-outline-plum flex flex-col gap-2.5">
+              <span class="font-mono text-mono-sm text-muted-silver uppercase tracking-widest">Filter by Discipline</span>
+              <button type="button" data-filter="all" class="filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-imperial-violet/20 border border-imperial-violet text-soft-white font-label text-label-sm">All Projects</button>
+              <button type="button" data-filter="web" class="filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-deep-obsidian border border-outline-plum text-muted-silver hover:text-soft-white font-label text-label-sm">Web Development</button>
+              <button type="button" data-filter="video" class="filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-deep-obsidian border border-outline-plum text-muted-silver hover:text-soft-white font-label text-label-sm">Video Editing</button>
+              <button type="button" data-filter="robotics" class="filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-deep-obsidian border border-outline-plum text-muted-silver hover:text-soft-white font-label text-label-sm">Robotics &amp; IoT</button>
+            </div>
+          </aside>
+
+          <!-- RIGHT CONTENT AREA -->
+          <div class="lg:col-span-9 flex flex-col gap-6">
+            <!-- GALLERY SECTION -->
+            <div id="dash-gallery-panel" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+            <!-- CODE SECTION -->
+            <div id="dash-code-panel" hidden class="flex flex-col gap-6"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Enlarged Brand Logo & Enlarged Social Logos) -->
+  <footer class="section-glow-border bg-obsidian-plum border-t border-outline-plum py-14 px-6 sm:px-8 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto flex flex-col gap-10 relative z-10">
+      <div class="reveal flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <a href="#home" data-route="home" class="route-link pressable magnetic-btn inline-block font-display text-headline-lg-mobile md:text-headline-lg text-soft-white tracking-tight hover:text-electric-lavender transition-colors">
+            ASHMIL PT
+          </a>
+          <p class="font-mono text-mono-sm text-muted-silver mt-1.5">Building. Creating. Exploring.</p>
+        </div>
+
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+          <a href="#home" data-route="home" class="route-link link-sweep pressable font-label text-label-sm text-soft-white hover:text-electric-lavender transition-colors">Home</a>
+          <a href="#works" data-route="works" data-category="all" class="route-link link-sweep pressable font-label text-label-sm text-muted-silver hover:text-electric-lavender transition-colors">My Works</a>
+          <a href="#contact" data-route="contact" class="route-link link-sweep pressable font-label text-label-sm text-muted-silver hover:text-electric-lavender transition-colors">Contact</a>
+        </nav>
+      </div>
+
+      <div class="reveal pt-8 border-t border-outline-plum flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6" style="--reveal-delay: 120ms;">
+        <div class="flex flex-wrap items-center gap-4">
+          <a id="footer-ig" href="https://instagram.com/ashmilpt" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-logo-badge pressable btn-shine magnetic-btn inline-flex items-center gap-3 px-5 py-3.5 rounded-xl bg-deep-obsidian border border-outline-plum hover:border-imperial-violet text-soft-white">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-electric-lavender shrink-0" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span class="font-label text-label-lg">Instagram</span>
+          </a>
+
+          <a id="footer-em" href="mailto:ashmilpt@example.com" aria-label="Email" class="footer-logo-badge pressable btn-shine magnetic-btn inline-flex items-center gap-3 px-5 py-3.5 rounded-xl bg-deep-obsidian border border-outline-plum hover:border-imperial-violet text-soft-white">
+            <span class="material-symbols-outlined text-[30px] text-electric-lavender shrink-0" aria-hidden="true">mail</span>
+            <span class="font-label text-label-lg">Email</span>
+          </a>
+
+          <a id="footer-gh" href="https://github.com/ashmilpt" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="footer-logo-badge pressable btn-shine magnetic-btn inline-flex items-center gap-3 px-5 py-3.5 rounded-xl bg-deep-obsidian border border-outline-plum hover:border-imperial-violet text-soft-white">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" class="text-electric-lavender shrink-0" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path>
+            </svg>
+            <span class="font-label text-label-lg">GitHub</span>
+          </a>
+        </div>
+
+        <span class="font-mono text-mono-sm text-muted-silver">© 2026 Ashmil PT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL (PHOTOS + VIDEOS + DESCRIPTION + CODE LINK) -->
+  <div id="project-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pdm-title" class="fixed inset-0 z-[90] bg-deep-obsidian/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="modal-pop w-full max-w-3xl rounded-xl bg-obsidian-plum border border-imperial-violet/60 p-6 sm:p-8 flex flex-col gap-6 shadow-2xl shadow-imperial-violet/30 my-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="pdm-badge" class="font-mono text-mono-sm text-electric-lavender uppercase tracking-widest">PROJECT</span>
+          <h3 id="pdm-title" class="font-display text-headline-md md:text-headline-lg text-soft-white mt-1">Project Title</h3>
+        </div>
+        <button id="pdm-close" type="button" aria-label="Close project details" class="pressable w-10 h-10 rounded-full bg-deep-obsidian border border-outline-plum hover:border-imperial-violet text-soft-white flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Media Tabs (Photos / Video) -->
+      <div class="flex items-center gap-2">
+        <button id="pdm-show-photo" type="button" class="pressable px-4 py-1.5 rounded-full bg-imperial-violet text-soft-white font-label text-label-sm">Photos</button>
+        <button id="pdm-show-video" type="button" class="pressable px-4 py-1.5 rounded-full bg-deep-obsidian border border-outline-plum text-muted-silver hover:text-soft-white font-label text-label-sm">Video</button>
+      </div>
+
+      <!-- Photo Viewer -->
+      <div id="pdm-photo-wrap" class="flex flex-col gap-3">
+        <div class="overflow-hidden rounded-lg border border-outline-plum aspect-[16/9] bg-deep-obsidian">
+          <img id="pdm-main-img" src="" alt="Project photo" class="w-full h-full object-cover">
+        </div>
+        <div id="pdm-thumbs" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Video Viewer -->
+      <div id="pdm-video-wrap" hidden class="overflow-hidden rounded-lg border border-outline-plum aspect-[16/9] bg-deep-obsidian flex items-center justify-center">
+        <video id="pdm-video-player" controls class="w-full h-full object-cover" hidden></video>
+        <div id="pdm-video-placeholder" class="p-6 text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-4xl text-electric-lavender animate-pulse">smart_display</span>
+          <p id="pdm-video-caption" class="font-body text-body-md text-muted-silver max-w-md"></p>
+        </div>
+      </div>
+
+      <!-- Description & Tech Stack -->
+      <p id="pdm-desc" class="font-body text-body-md text-soft-white/90 text-pretty"></p>
+      <div id="pdm-tags" class="flex flex-wrap gap-2"></div>
+
+      <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-plum">
+        <button id="pdm-view-code-btn" type="button" class="pressable btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-full bg-imperial-violet text-soft-white font-label text-label-sm hover:bg-imperial-violet-hover transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+          <span>View Project Code</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD PHOTO / VIDEO MODAL -->
+  <div id="add-media-modal" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-[92] bg-deep-obsidian/85 backdrop-blur-md flex items-center justify-center p-4">
+    <form id="add-media-form" class="modal-pop w-full max-w-lg rounded-xl bg-obsidian-plum border border-imperial-violet/60 p-6 sm:p-8 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-headline-md text-soft-white">Add Photo / Video Project</h3>
+        <button id="close-add-media" type="button" class="pressable w-9 h-9 rounded-full bg-deep-obsidian border border-outline-plum text-soft-white flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <input id="new-proj-title" type="text" required placeholder="Project Title" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
+      <select id="new-proj-cat" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
+        <option value="web">Web Development</option>
+        <option value="video">Video Editing</option>
+        <option value="robotics">Robotics &amp; IoT</option>
+      </select>
+      <textarea id="new-proj-desc" rows="3" required placeholder="Project description..." class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md"></textarea>
+      <div class="flex flex-col gap-1.5">
+        <label for="new-proj-photo" class="font-mono text-mono-sm text-electric-lavender">Upload Photo (optional)</label>
+        <input id="new-proj-photo" type="file" accept="image/*" class="text-muted-silver font-body text-body-md">
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="new-proj-video" class="font-mono text-mono-sm text-electric-lavender">Upload Video (optional)</label>
+        <input id="new-proj-video" type="file" accept="video/*" class="text-muted-silver font-body text-body-md">
+      </div>
+      <button type="submit" class="pressable btn-shine mt-2 px-6 py-3 rounded-full bg-imperial-violet text-soft-white font-label text-label-lg hover:bg-imperial-violet-hover">Save to Gallery</button>
+    </form>
+  </div>
+
+  <!-- ADD CODE MODAL -->
+  <div id="add-code-modal" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-[92] bg-deep-obsidian/85 backdrop-blur-md flex items-center justify-center p-4">
+    <form id="add-code-form" class="modal-pop w-full max-w-lg rounded-xl bg-obsidian-plum border border-imperial-violet/60 p-6 sm:p-8 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-headline-md text-soft-white">Add Code Snippet</h3>
+        <button id="close-add-code" type="button" class="pressable w-9 h-9 rounded-full bg-deep-obsidian border border-outline-plum text-soft-white flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <input id="new-code-title" type="text" required placeholder="Snippet / Project Title" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
+      <div class="grid grid-cols-2 gap-3">
+        <select id="new-code-cat" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
+          <option value="web">Web Development</option>
+          <option value="video">Video Editing</option>
+          <option value="robotics">Robotics &amp; IoT</option>
+        </select>
+        <input id="new-code-lang" type="text" required placeholder="Language (e.g. JS, C++)" class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-soft-white font-body text-body-md">
+      </div>
+      <textarea id="new-code-body" rows="7" required placeholder="Paste your code here..." class="px-4 py-3 rounded-md bg-deep-obsidian border border-outline-plum text-electric-lavender font-mono text-mono-sm"></textarea>
+      <button type="submit" class="pressable btn-shine mt-2 px-6 py-3 rounded-full bg-imperial-violet text-soft-white font-label text-label-lg hover:bg-imperial-violet-hover">Save to Code Section</button>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* =========================================================================
+         PORTFOLIO & DASHBOARD DATA
+         ========================================================================= */
+      const PORTFOLIO_CONFIG = {
+        instagramUrl: 'https://instagram.com/ashmilpt',
+        emailAddress: 'ashmilpt3@gmail.com',
+        githubUrl: 'https://github.com/ashmilpt',
+        contactFormEndpoint: '' ,
+        supabaseUrl: 'https://epvulehdnmkfkprbkohb.supabase.co',
+        supabaseKey: 'sb_publishable_ccFJNGfK60kh169Z0gy0HQ_mlTXNjjm'
+      };
+
+      const PROJECTS = [
+        {
+          id: 'dj-rgb-studio',
+          category: 'web',
+          badge: 'Web Development • Creative Tech',
+          title: 'DJ RGB Mood Studio',
+          desc: 'An interactive audio-reactive web studio that syncs RGB lighting moods, beat pulses, and visualizer controls directly in the browser.',
+          photos: [
+            'https://lh3.googleusercontent.com/aida/ALJJyrDfMaZIO13nRSUydqmsLx5s_HHyVb4LmKrx5XLJMRNI18Q3Mr6I5XQlLVILhiqunIKnu_5Y14qHch5vnlcOdhhI8pIk531YDkQSQ0V380X79ymFKIqpAtj4wxL2OYtEFWrxEPe2Yov_rIpF53cYKyezI03s86amicuzC343KbsNfB6hoZeZ_tdr5tsC-kV8AMosXN6r0RwsQWft3eAtmclegHYhTf-dKwlHbnkdMoaW4GSrmQ'
+          ],
+          videoUrl: '',
+          videoNote: 'Live audio-reactive RGB mood transitions and beat-synced interface demo.',
+          tags: ['HTML5', 'Tailwind CSS', 'Web Audio API']
+        },
+        {
+          id: 'luminote-ai',
+          category: 'web',
+          badge: 'Web Development • AI',
+          title: 'LumiNote AI',
+          desc: 'A sleek, distraction-free web workspace for organizing notes, tagging ideas, and generating instant summaries.',
+          photos: [
+            'https://lh3.googleusercontent.com/aida/ALJJyrDfMaZIO13nRSUydqmsLx5s_HHyVb4LmKrx5XLJMRNI18Q3Mr6I5XQlLVILhiqunIKnu_5Y14qHch5vnlcOdhhI8pIk531YDkQSQ0V380X79ymFKIqpAtj4wxL2OYtEFWrxEPe2Yov_rIpF53cYKyezI03s86amicuzC343KbsNfB6hoZeZ_tdr5tsC-kV8AMosXN6r0RwsQWft3eAtmclegHYhTf-dKwlHbnkdMoaW4GSrmQ'
+          ],
+          videoUrl: '',
+          videoNote: 'Interactive walkthrough of LumiNote AI workspace and dark-mode UI.',
+          tags: ['JavaScript', 'UI/UX', 'Responsive']
+        },
+        {
+          id: 'cinematic-edits',
+          category: 'video',
+          badge: 'Video Editing • 4K Color Grade',
+          title: 'Cinematic Visual Stories',
+          desc: 'High-retention visual storytelling featuring rhythmic cuts, custom LUT color grading, and atmospheric sound design.',
+          photos: [
+            'https://lh3.googleusercontent.com/aida/ALJJyrBdlHOuRqVd4cjuAJeV8zaGWVN8CXeKmblMHfyTqV1XTZ5T4JDGRDnA3EhioWM0828QHHanGHXYjKARTHJTJxVVTGH6KATFphNMGkAkqlnLPJ37ErzMI00kHjLTrkytZEHKECEDBWbjzbpKqkBY4vhHAd01cnFwFv-FL7wLXMvR8QXy1pAJmZPEoxSME6RcPBgHjps5Od_TNIWvLRjzbtHrNKXxSriPdqzXNLcA3ch7rj-s3b16'
+          ],
+          videoUrl: '',
+          videoNote: 'Timeline breakdown showing before/after color grading and speed ramps.',
+          tags: ['Premiere Pro', 'DaVinci Resolve', 'After Effects']
+        },
+        {
+          id: 'smart-accident-detection',
+          category: 'robotics',
+          badge: 'Robotics & IoT • 1st Place Winner',
+          title: 'Smart Accident Detection System',
+          desc: 'Award-winning IoT safety prototype using impact sensors, microcontroller logic, and automated emergency alerts.',
+          photos: [
+            'https://lh3.googleusercontent.com/aida/ALJJyrAazyZ2lh1sd3ByLVymI2TGDhBtXyxOa3g5OHcCKhyDToUsuwVJQ6LLVek2hlkMoGwl00zQNwAiXALA7bX__lNQ1AD3vbPmUGnmQjkIWiNrtFW8Mwc5Hg8RfFzbeSrzfKaT-86z3hKdEVXmjl2BP5ru_aMrNmUf7qTCmK2HYPI9GGyHAT8w3ltvguWsLW4qQYYhYGOESt6ztecyCsHdej8fdWu8yxGfmkFnuZO0qu71rLbr1dLeYy3UijL5gHh-'
+          ],
+          videoUrl: '',
+          videoNote: 'Hardware bench test demonstrating real-time sensor trigger & alert.',
+          tags: ['Arduino', 'IoT Sensors', 'C++']
+        },
+        {
+          id: 'ultrasonic-detection',
+          category: 'robotics',
+          badge: 'Robotics & IoT • Hardware',
+          title: 'Ultrasonic Detection System',
+          desc: 'Precision obstacle & distance detection module built with HC-SR04 ultrasonic sensors and real-time feedback.',
+          photos: [
+            'https://lh3.googleusercontent.com/aida/ALJJyrAazyZ2lh1sd3ByLVymI2TGDhBtXyxOa3g5OHcCKhyDToUsuwVJQ6LLVek2hlkMoGwl00zQNwAiXALA7bX__lNQ1AD3vbPmUGnmQjkIWiNrtFW8Mwc5Hg8RfFzbeSrzfKaT-86z3hKdEVXmjl2BP5ru_aMrNmUf7qTCmK2HYPI9GGyHAT8w3ltvguWsLW4qQYYhYGOESt6ztecyCsHdej8fdWu8yxGfmkFnuZO0qu71rLbr1dLeYy3UijL5gHh-'
+          ],
+          videoUrl: '',
+          videoNote: 'Live distance measurement and buzzer/LED threshold demo.',
+          tags: ['ESP32', 'HC-SR04', 'Embedded']
+        }
+      ];
+
+      const CODE_SNIPPETS = [
+        {
+          id: 'code-dj-rgb',
+          projectId: 'dj-rgb-studio',
+          category: 'web',
+          title: 'DJ RGB Mood Studio — Beat Pulse Controller',
+          lang: 'JavaScript',
+          code: `// Beat-reactive RGB mood pulse
+function triggerMoodPulse(bpm, palette) {
+  const intervalMs = (60 / bpm) * 1000;
+  let idx = 0;
+  return setInterval(() => {
+    const color = palette[idx % palette.length];
+    document.documentElement.style.setProperty('--mood-glow', color);
+    idx++;
+  }, intervalMs);
+}`
+        },
+        {
+          id: 'code-accident',
+          projectId: 'smart-accident-detection',
+          category: 'robotics',
+          title: 'Smart Accident Detection — Arduino Core',
+          lang: 'C++ / Arduino',
+          code: `// Smart Accident Detection Trigger
+const int IMPACT_PIN = 2;
+const int ALERT_LED = 13;
+
+void setup() {
+  pinMode(IMPACT_PIN, INPUT);
+  pinMode(ALERT_LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (digitalRead(IMPACT_PIN) == HIGH) {
+    digitalWrite(ALERT_LED, HIGH);
+    Serial.println("ALERT: Impact detected! Sending coordinates...");
+    delay(2000);
+  }
+}`
+        },
+        {
+          id: 'code-ultrasonic',
+          projectId: 'ultrasonic-detection',
+          category: 'robotics',
+          title: 'Ultrasonic Distance Sensor (HC-SR04)',
+          lang: 'C++ / Arduino',
+          code: `long readDistanceCm(int trigPin, int echoPin) {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  long duration = pulseIn(echoPin, HIGH);
+  return duration * 0.034 / 2;
+}`
+        },
+        {
+          id: 'code-video-lut',
+          projectId: 'cinematic-edits',
+          category: 'video',
+          title: 'After Effects — Smooth Camera Shake Expression',
+          lang: 'AE Expression',
+          code: `// Smooth cinematic handheld motion
+freq = 1.4;
+amp = 12;
+wiggle(freq, amp);`
+        }
+      ];
+
+      // Wire editable contact links
+      ['contact-instagram', 'footer-ig'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = PORTFOLIO_CONFIG.instagramUrl;
+      });
+      ['contact-email', 'footer-em'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = `mailto:${PORTFOLIO_CONFIG.emailAddress}`;
+      });
+      ['contact-github', 'footer-gh'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = PORTFOLIO_CONFIG.githubUrl;
+      });
+
+      // Mobile menu
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mMenu = document.getElementById('mobile-menu');
+      if (mBtn && mMenu) {
+        mBtn.addEventListener('click', () => {
+          const isHidden = mMenu.hasAttribute('hidden');
+          if (isHidden) { mMenu.removeAttribute('hidden'); mBtn.setAttribute('aria-expanded', 'true'); }
+          else { mMenu.setAttribute('hidden', ''); mBtn.setAttribute('aria-expanded', 'false'); }
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((l) => {
+          l.addEventListener('click', () => { mMenu.setAttribute('hidden', ''); mBtn.setAttribute('aria-expanded', 'false'); });
+        });
+      }
+
+      /* =========================================================================
+         DASHBOARD ROUTING, GALLERY, CODE & MODALS
+         ========================================================================= */
+      const homeView = document.getElementById('home-view');
+      const dashView = document.getElementById('dashboard-view');
+      const galleryPanel = document.getElementById('dash-gallery-panel');
+      const codePanel = document.getElementById('dash-code-panel');
+      const tabGalleryBtn = document.getElementById('tab-gallery-btn');
+      const tabCodeBtn = document.getElementById('tab-code-btn');
+      const galleryCountBadge = document.getElementById('gallery-count-badge');
+      const codeCountBadge = document.getElementById('code-count-badge');
+
+      let activeSection = 'gallery';
+      let activeFilter = 'all';
+
+      function openDashboard(category, section) {
+        activeFilter = category || 'all';
+        activeSection = section || 'gallery';
+        homeView.setAttribute('hidden', '');
+        dashView.removeAttribute('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        syncDashboardUI();
+      }
+
+      function closeDashboard(scrollToId) {
+        dashView.setAttribute('hidden', '');
+        homeView.removeAttribute('hidden');
+        if (scrollToId) {
+          const target = document.getElementById(scrollToId);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function syncDashboardUI() {
+        // Section tabs
+        if (activeSection === 'gallery') {
+          tabGalleryBtn.className = 'dash-tab pressable btn-shine w-full flex items-center justify-between px-4 py-3.5 rounded-lg bg-imperial-violet text-soft-white font-label text-label-lg transition-all';
+          tabCodeBtn.className = 'dash-tab pressable btn-shine w-full flex items-center justify-between px-4 py-3.5 rounded-lg bg-deep-obsidian text-muted-silver hover:text-soft-white border border-outline-plum font-label text-label-lg transition-all';
+          galleryPanel.removeAttribute('hidden');
+          codePanel.setAttribute('hidden', '');
+        } else {
+          tabCodeBtn.className = 'dash-tab pressable btn-shine w-full flex items-center justify-between px-4 py-3.5 rounded-lg bg-imperial-violet text-soft-white font-label text-label-lg transition-all';
+          tabGalleryBtn.className = 'dash-tab pressable btn-shine w-full flex items-center justify-between px-4 py-3.5 rounded-lg bg-deep-obsidian text-muted-silver hover:text-soft-white border border-outline-plum font-label text-label-lg transition-all';
+          codePanel.removeAttribute('hidden');
+          galleryPanel.setAttribute('hidden', '');
+        }
+
+        // Filter pills
+        document.querySelectorAll('.filter-pill').forEach((pill) => {
+          const match = pill.getAttribute('data-filter') === activeFilter;
+          pill.className = match
+            ? 'filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-imperial-violet/20 border border-imperial-violet text-soft-white font-label text-label-sm'
+            : 'filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-deep-obsidian border border-outline-plum text-muted-silver hover:text-soft-white font-label text-label-sm';
+        });
+
+        renderGallery();
+        renderCode();
+      }
+
+      function renderGallery() {
+        const list = activeFilter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter);
+        galleryCountBadge.textContent = String(list.length);
+        galleryPanel.innerHTML = list.map((p) => `
+          <div role="button" tabindex="0" data-project-id="${p.id}" class="project-card interactive-card pressable cursor-pointer group rounded-xl bg-obsidian-plum border border-outline-plum hover:border-imperial-violet overflow-hidden flex flex-col justify-between">
+            <div class="glint-wrap aspect-[16/10] bg-deep-obsidian border-b border-outline-plum overflow-hidden relative">
+              <img src="${p.photos[0]}" alt="${p.title}" loading="lazy" class="ken-burns w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-deep-obsidian/85 border border-outline-plum font-mono text-[11px] text-electric-lavender inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]">photo_camera</span>
+                <span>${p.photos.length}</span>
+                <span class="material-symbols-outlined text-[14px] ml-1">videocam</span>
+              </span>
+            </div>
+            <div class="p-6 flex flex-col gap-3">
+              <span class="font-mono text-[11px] text-electric-lavender uppercase tracking-wider">${p.badge}</span>
+              <h3 class="font-display text-headline-md text-soft-white group-hover:text-electric-lavender transition-colors">${p.title}</h3>
+              <p class="font-body text-body-md text-muted-silver line-clamp-2">${p.desc}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${p.tags.map((t) => `<span class="px-2.5 py-0.5 rounded-full bg-deep-obsidian border border-outline-plum font-mono text-[11px] text-muted-silver">${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        galleryPanel.querySelectorAll('.project-card').forEach((card) => {
+          card.addEventListener('click', () => openProjectDetail(card.getAttribute('data-project-id')));
+        });
+      }
+
+      function renderCode() {
+        const list = activeFilter === 'all' ? CODE_SNIPPETS : CODE_SNIPPETS.filter((c) => c.category === activeFilter);
+        codeCountBadge.textContent = String(list.length);
+        codePanel.innerHTML = list.map((c) => `
+          <div class="interactive-card rounded-xl bg-obsidian-plum border border-outline-plum overflow-hidden flex flex-col">
+            <div class="px-6 py-4 bg-deep-obsidian/60 border-b border-outline-plum flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-imperial-violet/20 border border-imperial-violet text-electric-lavender">${c.lang}</span>
+                <h3 class="font-display text-title-md text-soft-white">${c.title}</h3>
+              </div>
+              <button type="button" data-copy-id="${c.id}" class="copy-code-btn pressable px-3.5 py-1.5 rounded-full bg-obsidian-plum border border-outline-plum hover:border-imperial-violet font-mono text-[11px] text-soft-white inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[15px]">content_copy</span>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre class="p-6 overflow-x-auto font-mono text-mono-sm text-electric-lavender/95 leading-relaxed"><code>${c.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>
+          </div>
+        `).join('');
+
+        codePanel.querySelectorAll('.copy-code-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = CODE_SNIPPETS.find((x) => x.id === btn.getAttribute('data-copy-id'));
+            if (!item) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(item.code).catch(() => {});
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = item.code;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            btn.querySelector('span:last-child').textContent = 'Copied!';
+            setTimeout(() => { btn.querySelector('span:last-child').textContent = 'Copy'; }, 1500);
+          });
+        });
+      }
+
+      // Wire card clicks & navigation routes
+      document.querySelectorAll('[data-open-dashboard]').forEach((el) => {
+        el.addEventListener('click', () => openDashboard(el.getAttribute('data-open-dashboard'), 'gallery'));
+      });
+      document.querySelectorAll('.route-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const route = link.getAttribute('data-route');
+          if (route === 'works') {
+            e.preventDefault();
+            openDashboard(link.getAttribute('data-category') || 'all', 'gallery');
+          } else if (route === 'home') {
+            e.preventDefault();
+            closeDashboard();
+          } else if (route === 'contact') {
+            e.preventDefault();
+            closeDashboard('contact');
+          }
+        });
+      });
+
+      document.getElementById('back-to-home-btn').addEventListener('click', () => closeDashboard());
+      tabGalleryBtn.addEventListener('click', () => { activeSection = 'gallery'; syncDashboardUI(); });
+      tabCodeBtn.addEventListener('click', () => { activeSection = 'code'; syncDashboardUI(); });
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeFilter = pill.getAttribute('data-filter');
+          syncDashboardUI();
+        });
+      });
+
+      // Project Detail Modal
+      const pdModal = document.getElementById('project-detail-modal');
+      const pdmBadge = document.getElementById('pdm-badge');
+      const pdmTitle = document.getElementById('pdm-title');
+      const pdmMainImg = document.getElementById('pdm-main-img');
+      const pdmThumbs = document.getElementById('pdm-thumbs');
+      const pdmPhotoWrap = document.getElementById('pdm-photo-wrap');
+      const pdmVideoWrap = document.getElementById('pdm-video-wrap');
+      const pdmVideoPlayer = document.getElementById('pdm-video-player');
+      const pdmVideoPlaceholder = document.getElementById('pdm-video-placeholder');
+      const pdmVideoCaption = document.getElementById('pdm-video-caption');
+      const pdmDesc = document.getElementById('pdm-desc');
+      const pdmTags = document.getElementById('pdm-tags');
+      const pdmShowPhoto = document.getElementById('pdm-show-photo');
+      const pdmShowVideo = document.getElementById('pdm-show-video');
+      let currentModalProject = null;
+
+      function openProjectDetail(id) {
+        const proj = PROJECTS.find((p) => p.id === id);
+        if (!proj) return;
+        currentModalProject = proj;
+        pdmBadge.textContent = proj.badge;
+        pdmTitle.textContent = proj.title;
+        pdmDesc.textContent = proj.desc;
+        pdmMainImg.src = proj.photos[0];
+        pdmThumbs.innerHTML = proj.photos.map((src, i) => `
+          <button type="button" data-img="${src}" class="pdm-thumb w-16 h-12 rounded-md overflow-hidden border ${i === 0 ? 'border-imperial-violet' : 'border-outline-plum'}">
+            <img src="${src}" alt="Thumb ${i + 1}" class="w-full h-full object-cover">
+          </button>
+        `).join('');
+        pdmThumbs.querySelectorAll('.pdm-thumb').forEach((t) => {
+          t.addEventListener('click', () => { pdmMainImg.src = t.getAttribute('data-img'); });
+        });
+        pdmTags.innerHTML = proj.tags.map((t) => `<span class="px-3 py-1 rounded-full bg-deep-obsidian border border-outline-plum font-mono text-mono-sm text-electric-lavender">${t}</span>`).join('');
+
+        if (proj.videoUrl) {
+          pdmVideoPlayer.src = proj.videoUrl;
+          pdmVideoPlayer.removeAttribute('hidden');
+          pdmVideoPlaceholder.setAttribute('hidden', '');
+        } else {
+          pdmVideoPlayer.setAttribute('hidden', '');
+          pdmVideoPlaceholder.removeAttribute('hidden');
+          pdmVideoCaption.textContent = proj.videoNote || 'Upload a video for this project using "Add Photo / Video" in the dashboard.';
+        }
+        pdmPhotoWrap.removeAttribute('hidden');
+        pdmVideoWrap.setAttribute('hidden', '');
+        pdModal.removeAttribute('hidden');
+      }
+
+      pdmShowPhoto.addEventListener('click', () => {
+        pdmPhotoWrap.removeAttribute('hidden');
+        pdmVideoWrap.setAttribute('hidden', '');
+        pdmShowPhoto.className = 'pressable px-4 py-1.5 rounded-full bg-imperial-violet text-soft-white font-label text-label-sm';
+        pdmShowVideo.className = 'pressable px-4 py-1.5 rounded-full bg-deep-obsidian border border-outline-plum text-muted-silver font-label text-label-sm';
+      });
+      pdmShowVideo.addEventListener('click', () => {
+        pdmVideoWrap.removeAttribute('hidden');
+        pdmPhotoWrap.setAttribute('hidden', '');
+        pdmShowVideo.className = 'pressable px-4 py-1.5 rounded-full bg-imperial-violet text-soft-white font-label text-label-sm';
+        pdmShowPhoto.className = 'pressable px-4 py-1.5 rounded-full bg-deep-obsidian border border-outline-plum text-muted-silver font-label text-label-sm';
+      });
+      document.getElementById('pdm-close').addEventListener('click', () => pdModal.setAttribute('hidden', ''));
+      pdModal.addEventListener('click', (e) => { if (e.target === pdModal) pdModal.setAttribute('hidden', ''); });
+      document.getElementById('pdm-view-code-btn').addEventListener('click', () => {
+        pdModal.setAttribute('hidden', '');
+        if (currentModalProject) activeFilter = currentModalProject.category;
+        activeSection = 'code';
+        syncDashboardUI();
+      });
+
+      // Add Photo / Video Modal
+      const addMediaModal = document.getElementById('add-media-modal');
+      document.getElementById('open-add-media-btn').addEventListener('click', () => addMediaModal.removeAttribute('hidden'));
+      document.getElementById('close-add-media').addEventListener('click', () => addMediaModal.setAttribute('hidden', ''));
+      document.getElementById('add-media-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('new-proj-title').value.trim();
+        const cat = document.getElementById('new-proj-cat').value;
+        const desc = document.getElementById('new-proj-desc').value.trim();
+        const photoFile = document.getElementById('new-proj-photo').files[0];
+        const videoFile = document.getElementById('new-proj-video').files[0];
+        const photoUrl = photoFile ? URL.createObjectURL(photoFile) : PROJECTS[0].photos[0];
+        const videoUrl = videoFile ? URL.createObjectURL(videoFile) : '';
+        PROJECTS.unshift({
+          id: 'proj-' + Date.now(),
+          category: cat,
+          badge: cat.toUpperCase() + ' • Custom Upload',
+          title,
+          desc,
+          photos: [photoUrl],
+          videoUrl,
+          videoNote: videoUrl ? '' : 'No video file attached.',
+          tags: ['Custom']
+        });
+        addMediaModal.setAttribute('hidden', '');
+        e.target.reset();
+        activeSection = 'gallery';
+        activeFilter = cat;
+        syncDashboardUI();
+      });
+
+      // Add Code Modal
+      const addCodeModal = document.getElementById('add-code-modal');
+      document.getElementById('open-add-code-btn').addEventListener('click', () => addCodeModal.removeAttribute('hidden'));
+      document.getElementById('close-add-code').addEventListener('click', () => addCodeModal.setAttribute('hidden', ''));
+      document.getElementById('add-code-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('new-code-title').value.trim();
+        const cat = document.getElementById('new-code-cat').value;
+        const lang = document.getElementById('new-code-lang').value.trim();
+        const code = document.getElementById('new-code-body').value;
+        CODE_SNIPPETS.unshift({
+          id: 'code-' + Date.now(),
+          category: cat,
+          title,
+          lang,
+          code
+        });
+        addCodeModal.setAttribute('hidden', '');
+        e.target.reset();
+        activeSection = 'code';
+        activeFilter = cat;
+        syncDashboardUI();
+      });
+
+      /* =========================================================================
+         SCROLL EFFECTS, REVEAL, PARTICLES, CURSOR & HERO 3D GYROSCOPE
+         ========================================================================= */
+      const scrollProgress = document.getElementById('scroll-progress');
+      const siteNav = document.getElementById('site-nav');
+      const heroParallax = document.getElementById('hero-parallax');
+      const parallaxOrbs = document.querySelectorAll('.parallax-orb');
+      const scrollElastic = document.getElementById('scroll-elastic');
+      let lastScrollY = window.scrollY || 0, skewResetTimer = null;
+
+      function updateScrollEffects() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        const delta = scrollY - lastScrollY;
+        lastScrollY = scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+        if (scrollProgress) scrollProgress.style.width = pct + '%';
+        if (siteNav) siteNav.classList.toggle('is-scrolled', scrollY > 36);
+
+        if (!prefersReducedMotion) {
+          if (heroParallax && scrollY < window.innerHeight * 1.2) {
+            heroParallax.style.transform = `translate3d(0, ${scrollY * 0.14}px, 0)`;
+          }
+          parallaxOrbs.forEach((orb, idx) => {
+            orb.style.marginTop = `${(scrollY * 0.055 * (idx % 2 === 0 ? 1 : -1)).toFixed(1)}px`;
+          });
+          if (scrollElastic) {
+            const skew = Math.max(-1.4, Math.min(1.4, delta * 0.035));
+            scrollElastic.style.transform = `skewY(${skew.toFixed(2)}deg)`;
+            clearTimeout(skewResetTimer);
+            skewResetTimer = setTimeout(() => { scrollElastic.style.transform = 'skewY(0deg)'; }, 90);
+          }
+        }
+      }
+      window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      updateScrollEffects();
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        let armed = false;
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.remove('reveal-pending');
+              e.target.classList.add('is-visible');
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        window.addEventListener('scroll', () => {
+          if (armed) return;
+          armed = true;
+          reveals.forEach((el) => {
+            if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+              el.classList.add('reveal-pending');
+              obs.observe(el);
+            }
+          });
+        }, { passive: true, once: true });
+      }
+
+      const ambientCanvas = document.getElementById('ambient-particles-canvas');
+      let spawnBurst = () => {};
+      if (ambientCanvas && !prefersReducedMotion) {
+        const actx = ambientCanvas.getContext('2d');
+        let aw = 0, ah = 0, ptrX = -9999, ptrY = -9999, ptrActive = false;
+        const nodes = [], sparks = [], shootingStars = [], canvasRings = [];
+        function resizeAmbient() { aw = ambientCanvas.width = window.innerWidth; ah = ambientCanvas.height = window.innerHeight; }
+        resizeAmbient();
+        window.addEventListener('resize', resizeAmbient, { passive: true });
+        const nodeCount = window.innerWidth < 768 ? 18 : 46;
+        for (let i = 0; i < nodeCount; i++) {
+          nodes.push({ x: Math.random() * aw, y: Math.random() * ah, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5, r: Math.random() * 1.9 + 0.8, alpha: Math.random() * 0.38 + 0.16 });
+        }
+        spawnBurst = function (x, y, count) {
+          canvasRings.push({ x, y, r: 6, maxR: 65 + count * 2, life: 1 });
+          for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2, spd = Math.random() * 4.5 + 1.4;
+            sparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, decay: Math.random() * 0.028 + 0.02, r: Math.random() * 2.6 + 1, color: i % 3 === 0 ? '246, 243, 237' : (i % 2 === 0 ? '169, 154, 255' : '103, 67, 242') });
+          }
+        };
+        function addTrail(x, y) {
+          if (sparks.length > 160) return;
+          sparks.push({ x: x + (Math.random() - 0.5) * 10, y: y + (Math.random() - 0.5) * 10, vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.9 - 0.35, life: 0.8, decay: 0.032, r: Math.random() * 2.2 + 0.9, color: '169, 154, 255' });
+        }
+        window.addEventListener('mousemove', (e) => { ptrX = e.clientX; ptrY = e.clientY; ptrActive = true; addTrail(ptrX, ptrY); }, { passive: true });
+        window.addEventListener('touchmove', (e) => { if (!e.touches[0]) return; ptrX = e.touches[0].clientX; ptrY = e.touches[0].clientY; ptrActive = true; addTrail(ptrX, ptrY); }, { passive: true });
+
+        function renderAmbient() {
+          actx.clearRect(0, 0, aw, ah);
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            if (ptrActive) {
+              const dx = n.x - ptrX, dy = n.y - ptrY, dist = Math.hypot(dx, dy);
+              if (dist < 140 && dist > 1) { const f = (140 - dist) / 140; n.x += (dx / dist) * f * 2.5; n.y += (dy / dist) * f * 2.5; }
+            }
+            n.x = (n.x + n.vx + aw) % aw; n.y = (n.y + n.vy + ah) % ah;
+            actx.fillStyle = `rgba(169, 154, 255, ${n.alpha})`;
+            actx.beginPath(); actx.arc(n.x, n.y, n.r, 0, Math.PI * 2); actx.fill();
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j], d = Math.hypot(n.x - m.x, n.y - m.y);
+              if (d < 120) { actx.strokeStyle = `rgba(103, 67, 242, ${(1 - d / 120) * 0.18})`; actx.lineWidth = 0.85; actx.beginPath(); actx.moveTo(n.x, n.y); actx.lineTo(m.x, m.y); actx.stroke(); }
+            }
+          }
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vx *= 0.955; s.vy *= 0.955; s.life -= s.decay;
+            if (s.life <= 0) { sparks.splice(i, 1); continue; }
+            actx.fillStyle = `rgba(${s.color}, ${s.life})`; actx.beginPath(); actx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2); actx.fill();
+          }
+          if (Math.random() < 0.018 && shootingStars.length < 3) {
+            shootingStars.push({ x: Math.random() * aw * 0.8, y: Math.random() * ah * 0.4, vx: 7 + Math.random() * 5, vy: 3 + Math.random() * 2.5, life: 1 });
+          }
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const st = shootingStars[i]; st.x += st.vx; st.y += st.vy; st.life -= 0.025;
+            if (st.life <= 0) { shootingStars.splice(i, 1); continue; }
+            const grad = actx.createLinearGradient(st.x, st.y, st.x - st.vx * 6, st.y - st.vy * 6);
+            grad.addColorStop(0, `rgba(246, 243, 237, ${st.life})`); grad.addColorStop(1, 'rgba(103, 67, 242, 0)');
+            actx.strokeStyle = grad; actx.lineWidth = 1.6; actx.beginPath(); actx.moveTo(st.x, st.y); actx.lineTo(st.x - st.vx * 6, st.y - st.vy * 6); actx.stroke();
+          }
+          for (let i = canvasRings.length - 1; i >= 0; i--) {
+            const cr = canvasRings[i]; cr.r += (cr.maxR - cr.r) * 0.12; cr.life -= 0.035;
+            if (cr.life <= 0) { canvasRings.splice(i, 1); continue; }
+            actx.strokeStyle = `rgba(169, 154, 255, ${cr.life * 0.6})`; actx.lineWidth = 1.5; actx.beginPath(); actx.arc(cr.x, cr.y, cr.r, 0, Math.PI * 2); actx.stroke();
+          }
+          requestAnimationFrame(renderAmbient);
+        }
+        renderAmbient();
+      }
+
+      const spotlight = document.getElementById('cursor-spotlight');
+      const cursorRing = document.getElementById('cursor-ring');
+      let ringX = -100, ringY = -100, targetX = -100, targetY = -100, pointerVisible = false;
+      if (!prefersReducedMotion) {
+        window.addEventListener('mousemove', (e) => {
+          targetX = e.clientX; targetY = e.clientY;
+          if (!pointerVisible) { pointerVisible = true; if (spotlight) spotlight.style.opacity = '1'; if (cursorRing) cursorRing.style.opacity = '1'; }
+          if (spotlight) spotlight.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+        }, { passive: true });
+        function animateCursor() {
+          ringX += (targetX - ringX) * 0.24; ringY += (targetY - ringY) * 0.24;
+          if (cursorRing) cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+        window.addEventListener('pointerdown', (e) => {
+          if (cursorRing) cursorRing.classList.add('is-pressing');
+          const r1 = document.createElement('div'); r1.className = 'global-tap-ring'; r1.style.left = e.clientX + 'px'; r1.style.top = e.clientY + 'px';
+          document.body.appendChild(r1); setTimeout(() => r1.remove(), 600);
+          spawnBurst(e.clientX, e.clientY, 10);
+        }, { passive: true });
+        window.addEventListener('pointerup', () => { if (cursorRing) cursorRing.classList.remove('is-pressing'); }, { passive: true });
+      }
+
+      document.querySelectorAll('.pressable').forEach((el) => {
+        el.addEventListener('pointerdown', (e) => {
+          el.classList.add('is-holding');
+          if (prefersReducedMotion) return;
+          const rect = el.getBoundingClientRect(), size = Math.max(rect.width, rect.height) * 2.1;
+          const ripple = document.createElement('span'); ripple.className = 'tap-ripple';
+          ripple.style.width = size + 'px'; ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - rect.left) + 'px'; ripple.style.top = (e.clientY - rect.top) + 'px';
+          el.appendChild(ripple); setTimeout(() => ripple.remove(), 720);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((evt) => el.addEventListener(evt, () => el.classList.remove('is-holding')));
+      });
+
+      if (!prefersReducedMotion) {
+        document.querySelectorAll('.interactive-card').forEach((card) => {
+          function applyTilt(cx, cy, maxTilt) {
+            const rect = card.getBoundingClientRect(), x = cx - rect.left, y = cy - rect.top;
+            card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
+            card.style.transform = `perspective(1000px) rotateX(${(-((y / rect.height) - 0.5) * maxTilt).toFixed(2)}deg) rotateY(${(((x / rect.width) - 0.5) * maxTilt).toFixed(2)}deg) translateY(-6px)`;
+          }
+          function resetTilt() { card.classList.remove('is-touch-active'); card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)'; }
+          card.addEventListener('mousemove', (e) => applyTilt(e.clientX, e.clientY, 6.5));
+          card.addEventListener('mouseleave', resetTilt);
+          card.addEventListener('touchstart', (e) => { if (e.touches[0]) { card.classList.add('is-touch-active'); applyTilt(e.touches[0].clientX, e.touches[0].clientY, 7.5); } }, { passive: true });
+          card.addEventListener('touchend', resetTilt);
+        });
+        document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            btn.style.transform = `translate3d(${((e.clientX - (rect.left + rect.width / 2)) * 0.25).toFixed(1)}px, ${((e.clientY - (rect.top + rect.height / 2)) * 0.25).toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate3d(0, 0, 0)'; });
+        });
+      }
+
+      const canvas = document.getElementById('hero-3d-canvas');
+      if (canvas && !prefersReducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, mx = 0, my = 0, tx = 0, ty = 0, rot = 0, pulseWave = 0;
+        const ring1 = [], ring2 = [], ring3 = [], spherePts = [];
+        for (let i = 0; i < 42; i++) { const a = (i / 42) * Math.PI * 2; ring1.push([Math.cos(a), Math.sin(a) * 0.42, Math.sin(a) * 0.9]); }
+        for (let i = 0; i < 32; i++) { const a = (i / 32) * Math.PI * 2; ring2.push([Math.cos(a) * 0.72, Math.sin(a) * 0.72, Math.cos(a * 2) * 0.35]); }
+        for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; ring3.push([Math.sin(a) * 0.5, Math.cos(a) * 0.5, Math.sin(a * 2) * 0.4]); }
+        for (let i = 0; i < 34; i++) {
+          const phi = Math.acos(1 - 2 * (i + 0.5) / 34), theta = Math.PI * (1 + Math.sqrt(5)) * i;
+          spherePts.push([Math.sin(phi) * Math.cos(theta) * 0.36, Math.cos(phi) * 0.36, Math.sin(phi) * Math.sin(theta) * 0.36]);
+        }
+        function resize() { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; }
+        resize(); window.addEventListener('resize', resize, { passive: true });
+        window.addEventListener('mousemove', (e) => { mx = (e.clientX / window.innerWidth - 0.5) * 1.2; my = (e.clientY / window.innerHeight - 0.5) * 1.2; }, { passive: true });
+        window.addEventListener('pointerdown', () => { pulseWave = 1; }, { passive: true });
+
+        function projectRing(pts, rAngle, tiltAngle, cx, cy, scale, strokeColor, dotColor) {
+          const projected = [];
+          ctx.strokeStyle = strokeColor; ctx.lineWidth = 1.3; ctx.beginPath();
+          pts.forEach(([x, y, z], idx) => {
+            const x1 = x * Math.cos(rAngle) - z * Math.sin(rAngle), z1 = x * Math.sin(rAngle) + z * Math.cos(rAngle), y2 = y * Math.cos(tiltAngle) - z1 * Math.sin(tiltAngle);
+            const px = cx + x1 * scale, py = cy + y2 * scale;
+            projected.push([px, py]);
+            if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.closePath(); ctx.stroke();
+          ctx.fillStyle = dotColor;
+          projected.forEach(([px, py], idx) => { ctx.beginPath(); ctx.arc(px, py, idx % 3 === 0 ? 2.8 + pulseWave * 1.8 : 1.7, 0, Math.PI * 2); ctx.fill(); });
+          return projected;
+        }
+
+        function render() {
+          ctx.clearRect(0, 0, w, h);
+          tx += (mx - tx) * 0.065; ty += (my - ty) * 0.065; rot += 0.0055 + pulseWave * 0.022; pulseWave *= 0.93;
+          const cx = w > 768 ? w * 0.76 : w * 0.5, cy = h * 0.48, scale = Math.min(w, h) * (0.27 + pulseWave * 0.04);
+          const scrollRot = (window.scrollY || 0) * 0.0022;
+          const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, (20 + pulseWave * 18) * 3.2);
+          coreGrad.addColorStop(0, 'rgba(246, 243, 237, 0.5)'); coreGrad.addColorStop(0.35, 'rgba(169, 154, 255, 0.28)'); coreGrad.addColorStop(1, 'rgba(103, 67, 242, 0)');
+          ctx.fillStyle = coreGrad; ctx.beginPath(); ctx.arc(cx, cy, (20 + pulseWave * 18) * 3.2, 0, Math.PI * 2); ctx.fill();
+
+          const spProj = [];
+          spherePts.forEach(([x, y, z]) => {
+            const x1 = x * Math.cos(rot * 1.4 + tx) - z * Math.sin(rot * 1.4 + tx), z1 = x * Math.sin(rot * 1.4 + tx) + z * Math.cos(rot * 1.4 + tx), y2 = y * Math.cos(ty) - z1 * Math.sin(ty);
+            const px = cx + x1 * scale, py = cy + y2 * scale; spProj.push([px, py]);
+            ctx.fillStyle = 'rgba(246, 243, 237, 0.65)'; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, Math.PI * 2); ctx.fill();
+          });
+          projectRing(ring1, rot + tx + scrollRot, 0.42 + ty + scrollRot * 0.4, cx, cy, scale, 'rgba(120, 86, 255, 0.4)', 'rgba(169, 154, 255, 0.78)');
+          projectRing(ring2, -rot * 1.35 + ty - scrollRot * 1.2, -0.55 + tx, cx, cy, scale * 0.86, 'rgba(169, 154, 255, 0.28)', 'rgba(246, 243, 237, 0.65)');
+          projectRing(ring3, rot * 1.8 - tx, 0.8 + ty, cx, cy, scale * 0.65, 'rgba(103, 67, 242, 0.34)', 'rgba(169, 154, 255, 0.85)');
+          for (let sIdx = 0; sIdx < 3; sIdx++) {
+            const satAngle = rot * (2.2 + sIdx * 0.7) + sIdx * 2.1, satR = scale * (0.78 + sIdx * 0.16);
+            ctx.fillStyle = sIdx === 1 ? 'rgba(246, 243, 237, 0.9)' : 'rgba(169, 154, 255, 0.9)';
+            ctx.beginPath(); ctx.arc(cx + Math.cos(satAngle + tx) * satR, cy + Math.sin(satAngle + ty) * satR * (0.45 + sIdx * 0.15), 3.6, 0, Math.PI * 2); ctx.fill();
+          }
+          requestAnimationFrame(render);
+        }
+        render();
+      }
+
+
+      // Anonymous page-view analytics (no names, emails or precise location are collected).
+      (function trackPortfolioView(){try{const client=window.supabase.createClient(PORTFOLIO_CONFIG.supabaseUrl,PORTFOLIO_CONFIG.supabaseKey);let sid=sessionStorage.getItem('portfolio_session_id');if(!sid){sid=crypto.randomUUID();sessionStorage.setItem('portfolio_session_id',sid);}client.from('site_analytics').insert({event_type:'page_view',session_id:sid,page_path:location.pathname,page_title:document.title,device_type:/Mobi|Android/i.test(navigator.userAgent)?'mobile':'desktop',referrer_domain:document.referrer?new URL(document.referrer).hostname:null}).then(()=>{});}catch(e){console.warn('Analytics skipped',e);}})();
+
+      // Public portfolio is rendered from published CMS records; bundled content remains a safe fallback.
+      (async function syncPublishedPortfolio(){
+        if(!window.supabase?.createClient)return;
+        try{
+          const client=window.supabase.createClient(PORTFOLIO_CONFIG.supabaseUrl,PORTFOLIO_CONFIG.supabaseKey);
+          const [projectRes,assetRes,linkRes,settingsRes,skillsRes,achievementRes]=await Promise.all([
+            client.from('projects').select('*').eq('status','published').order('sort_order').order('created_at',{ascending:false}),
+            client.from('media_assets').select('*').eq('is_public',true).eq('status','published').order('created_at',{ascending:false}),
+            client.from('project_media').select('project_id,sort_order,label,media_asset_id'),
+            client.from('site_settings').select('key,value').in('key',['hero','about','contact','social']),
+            client.from('skills').select('name,category,sort_order').eq('is_visible',true).order('sort_order'),
+            client.from('achievements').select('title,issuer,description,awarded_on,status,sort_order').eq('status','published').order('sort_order')
+          ]);
+          const settings=Object.fromEntries((settingsRes.data||[]).map(x=>[x.key,x.value||{}]));
+          const hero=settings.hero||{},about=settings.about||{},contact=settings.contact||{},social=settings.social||{};
+          const setText=(id,value)=>{const el=document.getElementById(id);if(el&&typeof value==='string'&&value.trim())el.textContent=value;};
+          setText('cms-hero-eyebrow',hero.eyebrow);setText('cms-hero-headline',hero.headline);setText('cms-hero-intro',hero.intro);
+          setText('cms-about-title',about.title);setText('cms-about-body',about.body);
+          setText('cms-contact-headline',contact.headline);setText('cms-contact-intro',contact.intro);
+          if(social.emailAddress||social.email){PORTFOLIO_CONFIG.emailAddress=social.emailAddress||social.email;['contact-email','footer-em'].forEach(id=>{const el=document.getElementById(id);if(el)el.href='mailto:'+PORTFOLIO_CONFIG.emailAddress;});}
+          if(social.instagramUrl||social.instagram){const v=social.instagramUrl||social.instagram;['contact-instagram','footer-ig'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=v;});}
+          if(social.githubUrl||social.github){const v=social.githubUrl||social.github;['contact-github','footer-gh'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=v;});}
+          const skills=skillsRes.data||[];if(skills.length){const list=document.getElementById('cms-skills-list');if(list)list.innerHTML=skills.map((x,i)=>`<span class="marquee-pill pressable px-4 py-2 rounded-full bg-deep-obsidian border border-outline-plum font-mono text-mono-sm ${i%2?'text-electric-lavender':'text-soft-white'}">${String(x.name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</span>`).join('');}
+          const achievements=achievementRes.data||[];if(achievements.length){const grid=document.getElementById('cms-achievements-grid');if(grid)grid.innerHTML=achievements.map((x,i)=>`<article class="reveal interactive-card pressable p-6 rounded-xl bg-deep-obsidian border border-outline-plum flex flex-col gap-2" style="--reveal-delay:${i*80}ms"><span class="font-mono text-mono-sm text-electric-lavender uppercase tracking-wider">${x.awarded_on||'Achievement'}${x.issuer?' · '+x.issuer:''}</span><h3 class="font-display text-title-lg text-soft-white">${String(x.title).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</h3><p class="font-body text-body-md text-muted-silver">${String(x.description||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</p></article>`).join('');}
+          const projects=projectRes.data||[],assets=assetRes.data||[],links=linkRes.data||[];
+          if(projects.length){
+            const mediaById=new Map(assets.map(a=>[a.id,a]));
+            const mapped=projects.map(p=>{
+              const attached=links.filter(x=>x.project_id===p.id).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)).map(x=>mediaById.get(x.media_asset_id)).filter(Boolean);
+              const cover=mediaById.get(p.cover_asset_id);const all=[cover,...attached].filter(Boolean);
+              const photos=all.filter(x=>x.asset_type==='image').map(x=>x.public_url).filter(Boolean);
+              const video=all.find(x=>x.asset_type==='video');const base=PROJECTS.find(x=>x.id===p.slug)||{};
+              return {id:p.slug,category:/video/i.test(p.category||'')?'video':/robot|iot|hardware/i.test(p.category||'')?'robotics':'web',badge:p.category||'Portfolio Project',title:p.title,desc:p.short_description||p.description?.summary||'',photos:photos.length?photos:(p.description?.cover_url?[p.description.cover_url]:(base.photos||[''])),videoUrl:video?.public_url||p.description?.video_url||'',videoNote:video?.caption||'',tags:p.technologies||[]};
+            });
+            PROJECTS.splice(0,PROJECTS.length,...mapped);renderGallery();
+          }
+        }catch(error){console.warn('Portfolio CMS sync unavailable; showing bundled portfolio content.',error);}
+      })();
+
+      // Contact form
+      const cForm = document.getElementById('contact-form');
+      const feedback = document.getElementById('form-feedback');
+      const sendBtn = document.getElementById('send-msg-btn');
+      const sendLabel = document.getElementById('send-msg-label');
+      function setErr(id, msg) { const el = document.getElementById(id); if (!el) return; if (msg) { el.textContent = msg; el.removeAttribute('hidden'); } else { el.textContent = ''; el.setAttribute('hidden', ''); } }
+      if (cForm) {
+        cForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('visitor-name').value.trim(), email = document.getElementById('visitor-email').value.trim(), question = document.getElementById('visitor-question').value.trim();
+          let ok = true;
+          setErr('err-name', ''); setErr('err-email', ''); setErr('err-question', ''); feedback.setAttribute('hidden', '');
+          if (name.length < 2) { setErr('err-name', 'Please enter your name.'); ok = false; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('err-email', 'Please enter a valid email address.'); ok = false; }
+          if (question.length < 10) { setErr('err-question', 'Please enter your question (at least 10 characters).'); ok = false; }
+          if (!ok) return;
+          sendBtn.disabled = true; sendLabel.textContent = 'Sending…';
+          try {
+            const client = window.supabase.createClient(PORTFOLIO_CONFIG.supabaseUrl, PORTFOLIO_CONFIG.supabaseKey);
+            const { error } = await client.from('contact_messages').insert({name, email, subject: 'Portfolio enquiry', message: question, status: 'new'});
+            if (error) throw error;
+            feedback.className = 'p-4 rounded-md border border-imperial-violet/60 bg-imperial-violet/10 text-soft-white font-body text-body-md';
+            feedback.textContent = 'Message sent successfully. Thank you — I will get back to you soon.';
+            feedback.removeAttribute('hidden'); cForm.reset();
+          } catch (err) {
+            feedback.className = 'p-4 rounded-md border border-imperial-violet/60 bg-imperial-violet/10 text-soft-white font-body text-body-md';
+            feedback.textContent = 'Message could not be saved right now. Please email me directly at ' + PORTFOLIO_CONFIG.emailAddress + '.';
+            feedback.removeAttribute('hidden');
+          } finally { sendBtn.disabled = false; sendLabel.textContent = 'Send Message ↗'; }
+        });
+      }
+    })();
+  </script>
+</body></html>
