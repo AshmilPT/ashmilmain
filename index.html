@@ -1553,6 +1553,7 @@ wiggle(freq, amp);`
         pdmTags.innerHTML = proj.tags.map((t) => `<span class="px-3 py-1 rounded-full bg-deep-obsidian border border-outline-plum font-mono text-mono-sm text-electric-lavender">${t}</span>`).join('');
         const projectCode = CODE_SNIPPETS.filter(item => item.category === 'robotics' && item.projectId === proj.id);
         const codeDownloads = document.getElementById('pdm-code-downloads');
+        document.getElementById('pdm-view-code-btn').hidden = projectCode.length === 0;
         codeDownloads.innerHTML = projectCode.length ? projectCode.map(item => `
           <button type="button" data-project-download="${item.id}" class="pressable inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-imperial-violet/20 border border-imperial-violet text-soft-white hover:bg-imperial-violet/35 font-label text-label-sm">
             <span class="material-symbols-outlined text-base">download</span><span>Download ${item.title}</span>
