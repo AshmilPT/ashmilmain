@@ -1418,12 +1418,17 @@ wiggle(freq, amp);`
       }
 
       function renderGallery() {
+        const cardFallbacks = {
+          robotics: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85',
+          web: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85',
+          video: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85'
+        };
         const list = activeFilter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter);
         galleryCountBadge.textContent = String(list.length);
         galleryPanel.innerHTML = list.map((p) => `
           <div role="button" tabindex="0" data-project-id="${p.id}" class="project-card interactive-card pressable cursor-pointer group rounded-xl bg-obsidian-plum border border-outline-plum hover:border-imperial-violet overflow-hidden flex flex-col justify-between">
             <div class="glint-wrap aspect-[16/10] bg-deep-obsidian border-b border-outline-plum overflow-hidden relative">
-              <img src="${p.photos[0]}" alt="${p.title}" loading="lazy" class="ken-burns w-full h-full object-cover">
+              <img src="${p.photos?.[0] || cardFallbacks[p.category] || cardFallbacks.web}" alt="${p.title}" loading="lazy" class="ken-burns w-full h-full object-cover">
               <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-deep-obsidian/85 border border-outline-plum font-mono text-[11px] text-electric-lavender inline-flex items-center gap-1">
                 <span class="material-symbols-outlined text-[14px]">photo_camera</span>
                 <span>${p.photos.length}</span>
