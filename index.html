@@ -604,6 +604,13 @@ html, body { overflow-x: clip; }
 </head>
 <body class="bg-deep-obsidian text-soft-white font-body antialiased selection:bg-imperial-violet selection:text-soft-white overflow-x-hidden">
 
+
+  <audio id="site-background-audio" loop preload="none"></audio>
+  <div id="site-music-dock" class="fixed bottom-5 right-5 z-[90] flex items-center gap-2 p-2 rounded-full bg-obsidian-plum/95 border border-outline-plum shadow-2xl backdrop-blur-lg" aria-label="Portfolio music controls">
+    <button id="site-music-play" type="button" class="pressable px-4 py-2 rounded-full bg-imperial-violet text-soft-white font-label text-label-sm inline-flex items-center gap-2" aria-label="Play background music"><span class="material-symbols-outlined text-base">play_arrow</span><span>Play music</span></button>
+    <button id="site-music-mute" type="button" class="pressable w-10 h-10 rounded-full bg-deep-obsidian border border-outline-plum text-soft-white inline-flex items-center justify-center" aria-label="Mute background music" title="Mute"><span class="material-symbols-outlined">volume_up</span></button>
+  </div>
+
   <!-- Launch Curtain, Scroll Bar, Ambient Particles & Interactive Cursor Layers -->
   <div id="launch-curtain" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -1286,6 +1293,35 @@ wiggle(freq, amp);`
             if (typeof syncDashboardUI === 'function') syncDashboardUI();
           }
         } catch (error) { console.warn('Published code snippets could not be loaded.', error); }
+      })();
+
+      // Public portfolio background music (configured in the admin Music Studio).
+      (async function initPortfolioMusic(){
+        const audio=document.getElementById('site-background-audio');
+        const playButton=document.getElementById('site-music-play');
+        const muteButton=document.getElementById('site-music-mute');
+        const dock=document.getElementById('site-music-dock');
+        if(!audio||!playButton||!muteButton||!dock)return;
+        const playLabel=()=>{playButton.innerHTML=audio.paused?'<span class="material-symbols-outlined text-base">play_arrow</span><span>Play music</span>':'<span class="material-symbols-outlined text-base">pause</span><span>Pause music</span>';};
+        const muteLabel=()=>{muteButton.innerHTML='<span class="material-symbols-outlined">'+(audio.muted?'volume_off':'volume_up')+'</span>';muteButton.title=audio.muted?'Unmute':'Mute';muteButton.setAttribute('aria-label',audio.muted?'Unmute background music':'Mute background music');};
+        try{
+          const client=window.supabase.createClient(PORTFOLIO_CONFIG.supabaseUrl,PORTFOLIO_CONFIG.supabaseKey);
+          const {data,error}=await client.from('site_settings').select('value').eq('key','music_settings').eq('is_public',true).maybeSingle();
+          const settings=!error&&data?.value?data.value:{};
+          if(settings.enabled===false||!settings.backgroundAudioUrl){dock.hidden=true;return;}
+          audio.src=settings.backgroundAudioUrl;
+          audio.volume=0.28;
+          playButton.addEventListener('click',async()=>{
+            if(audio.paused){try{await audio.play();}catch(e){playButton.querySelector('span:last-child').textContent='Tap to retry';return;}}
+            else audio.pause();
+            playLabel();
+          });
+          muteButton.addEventListener('click',()=>{audio.muted=!audio.muted;muteLabel();});
+          audio.addEventListener('play',playLabel);
+          audio.addEventListener('pause',playLabel);
+          audio.addEventListener('volumechange',muteLabel);
+          playLabel();muteLabel();dock.hidden=false;
+        }catch(error){dock.hidden=true;console.warn('Portfolio background music could not be initialised.',error);}
       })();
 
       // Wire editable contact links
