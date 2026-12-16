@@ -6,7 +6,7 @@
   <meta property="og:description" content="Building digital experiences, bringing ideas to life through robotics, and creating stories through visuals.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090812'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%236743F2' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='22' fill='%23A99AFF'%3EAP%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="assets/ap-mark.svg">
   <title>ASHMIL PT — Independent Creator, Developer &amp; Technology Enthusiast</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
@@ -64,6 +64,9 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:url("assets/ap-mark.svg") center 54% / min(48vw,420px) no-repeat; opacity:.045; filter:grayscale(.15); }
+    @media (max-width:640px) { body::before { background-size:72vw; opacity:.035; } }
+
     .material-symbols-outlined {
       display: inline-block;
       width: 1em;
@@ -612,9 +615,7 @@ html, body { overflow-x: clip; }
   <!-- FLOATING NAVIGATION BAR -->
   <header id="site-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#home" data-route="home" class="route-link pressable btn-shine magnetic-btn font-display text-title-lg text-soft-white tracking-tight px-4 py-1.5 rounded-full bg-obsidian-plum/85 backdrop-blur-md border border-outline-plum hover:border-imperial-violet transition-colors">
-        ASHMIL PT
-      </a>
+      <a href="#home" data-route="home" aria-label="Ashmil PT home" class="route-link pressable btn-shine magnetic-btn inline-flex items-center gap-2 font-display text-title-lg text-soft-white tracking-tight px-4 py-1.5 rounded-full bg-obsidian-plum/85 backdrop-blur-md border border-outline-plum hover:border-imperial-violet transition-colors"><img src="assets/ap-mark.svg" alt="" class="w-8 h-8 rounded-lg object-contain"><span>ASHMIL PT</span></a>
 
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-2 p-1.5 rounded-full bg-obsidian-plum/85 backdrop-blur-md border border-outline-plum">
         <a href="#home" data-route="home" data-nav-target="home" class="route-link nav-pill pressable btn-shine px-4 py-2 rounded-full bg-imperial-violet text-soft-white font-label text-label-sm transition-all duration-300">Home</a>
