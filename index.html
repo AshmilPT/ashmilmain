@@ -994,7 +994,7 @@ html, body { overflow-x: clip; }
               </button>
             </div>
 
-            <!-- Category Filter (applies to Gallery & Code) -->
+            <!-- Gallery filters all project media; Code is locked to Robotics & IoT. -->
             <div class="p-4 rounded-xl bg-obsidian-plum border border-outline-plum flex flex-col gap-2.5">
               <span class="font-mono text-mono-sm text-muted-silver uppercase tracking-widest">Filter by Discipline</span>
               <button type="button" data-filter="all" class="filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-imperial-violet/20 border border-imperial-violet text-soft-white font-label text-label-sm">All Projects</button>
@@ -1278,7 +1278,7 @@ wiggle(freq, amp);`
           const client = window.supabase.createClient(PORTFOLIO_CONFIG.supabaseUrl, PORTFOLIO_CONFIG.supabaseKey);
           const { data, error } = await client.from('site_settings').select('value').eq('key','code_snippets').eq('is_public',true).maybeSingle();
           if (!error && Array.isArray(data?.value?.items)) {
-            CODE_SNIPPETS = data.value.items.filter(x => x && x.id && x.title && x.lang && typeof x.code === 'string');
+            CODE_SNIPPETS = data.value.items.filter(x => x && x.category === 'robotics' && x.id && x.title && x.lang && typeof x.code === 'string');
             if (typeof renderCode === 'function') renderCode();
             if (typeof syncDashboardUI === 'function') syncDashboardUI();
           }
@@ -1329,8 +1329,8 @@ wiggle(freq, amp);`
       let activeFilter = 'all';
 
       function openDashboard(category, section) {
-        activeFilter = category || 'all';
         activeSection = section || 'gallery';
+        activeFilter = activeSection === 'code' ? 'robotics' : (category || 'all');
         homeView.setAttribute('hidden', '');
         dashView.removeAttribute('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1349,6 +1349,7 @@ wiggle(freq, amp);`
       }
 
       function syncDashboardUI() {
+        if (activeSection === 'code') activeFilter = 'robotics';
         // Section tabs
         if (activeSection === 'gallery') {
           tabGalleryBtn.className = 'dash-tab pressable btn-shine w-full flex items-center justify-between px-4 py-3.5 rounded-lg bg-imperial-violet text-soft-white font-label text-label-lg transition-all';
@@ -1364,6 +1365,8 @@ wiggle(freq, amp);`
 
         // Filter pills
         document.querySelectorAll('.filter-pill').forEach((pill) => {
+          const isRobotics = pill.getAttribute('data-filter') === 'robotics';
+          pill.hidden = activeSection === 'code' ? !isRobotics : false;
           const match = pill.getAttribute('data-filter') === activeFilter;
           pill.className = match
             ? 'filter-pill pressable text-left px-3.5 py-2 rounded-lg bg-imperial-violet/20 border border-imperial-violet text-soft-white font-label text-label-sm'
@@ -1409,7 +1412,7 @@ wiggle(freq, amp);`
       }
 
       function renderCode() {
-        const list = activeFilter === 'all' ? CODE_SNIPPETS : CODE_SNIPPETS.filter((c) => c.category === activeFilter);
+        const list = CODE_SNIPPETS.filter((c) => c.category === 'robotics');
         codeCountBadge.textContent = String(list.length);
         codePanel.innerHTML = list.map((c) => `
           <div class="interactive-card rounded-xl bg-obsidian-plum border border-outline-plum overflow-hidden flex flex-col">
@@ -1468,8 +1471,8 @@ wiggle(freq, amp);`
       });
 
       document.getElementById('back-to-home-btn').addEventListener('click', () => closeDashboard());
-      tabGalleryBtn.addEventListener('click', () => { activeSection = 'gallery'; syncDashboardUI(); });
-      tabCodeBtn.addEventListener('click', () => { activeSection = 'code'; syncDashboardUI(); });
+      tabGalleryBtn.addEventListener('click', () => { activeSection = 'gallery'; activeFilter = 'all'; syncDashboardUI(); });
+      tabCodeBtn.addEventListener('click', () => { activeSection = 'code'; activeFilter = 'robotics'; syncDashboardUI(); });
       document.querySelectorAll('.filter-pill').forEach((pill) => {
         pill.addEventListener('click', () => {
           activeFilter = pill.getAttribute('data-filter');
