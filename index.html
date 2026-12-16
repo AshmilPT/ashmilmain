@@ -64,8 +64,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:url("assets/ap-mark.svg") center 54% / min(48vw,420px) no-repeat; opacity:.045; filter:grayscale(.15); }
-    @media (max-width:640px) { body::before { background-size:72vw; opacity:.035; } }
+    body { background-image:url("assets/ap-watermark.svg"); background-position:center 55%; background-size:min(48vw,420px); background-repeat:no-repeat; background-attachment:fixed; }
 
     .material-symbols-outlined {
       display: inline-block;
