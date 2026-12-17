@@ -607,7 +607,7 @@ html, body { overflow-x: clip; }
 
   <audio id="site-background-audio" loop preload="none"></audio>
   <div id="site-music-dock" hidden class="fixed bottom-5 right-5 z-[90] flex items-center gap-2 p-2 rounded-full bg-obsidian-plum/95 border border-outline-plum shadow-2xl backdrop-blur-lg" aria-label="Portfolio music controls">
-    <button id="site-music-play" type="button" class="pressable px-4 py-2 rounded-full bg-imperial-violet text-soft-white font-label text-label-sm inline-flex items-center gap-2" aria-label="Play background music"><span class="material-symbols-outlined text-base">play_arrow</span><span>Play music</span></button>
+    <button id="site-music-play" type="button" class="pressable w-11 h-11 rounded-full bg-imperial-violet text-soft-white inline-flex items-center justify-center" aria-label="Play background music" title="Play"><span class="material-symbols-outlined">play_arrow</span></button>
     <button id="site-music-mute" type="button" class="pressable w-10 h-10 rounded-full bg-deep-obsidian border border-outline-plum text-soft-white inline-flex items-center justify-center" aria-label="Mute background music" title="Mute"><span class="material-symbols-outlined">volume_up</span></button>
   </div>
 
@@ -1302,7 +1302,7 @@ wiggle(freq, amp);`
         const muteButton=document.getElementById('site-music-mute');
         const dock=document.getElementById('site-music-dock');
         if(!audio||!playButton||!muteButton||!dock)return;
-        const playLabel=()=>{playButton.innerHTML=audio.paused?'<span class="material-symbols-outlined text-base">play_arrow</span><span>Play music</span>':'<span class="material-symbols-outlined text-base">pause</span><span>Pause music</span>';};
+        const playLabel=()=>{const paused=audio.paused;playButton.innerHTML='<span class="material-symbols-outlined">'+(paused?'play_arrow':'pause')+'</span>';playButton.setAttribute('aria-label',paused?'Play background music':'Pause background music');playButton.title=paused?'Play':'Pause';};
         const muteLabel=()=>{muteButton.innerHTML='<span class="material-symbols-outlined">'+(audio.muted?'volume_off':'volume_up')+'</span>';muteButton.title=audio.muted?'Unmute':'Mute';muteButton.setAttribute('aria-label',audio.muted?'Unmute background music':'Mute background music');};
         try{
           const client=window.supabase.createClient(PORTFOLIO_CONFIG.supabaseUrl,PORTFOLIO_CONFIG.supabaseKey);
